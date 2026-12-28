@@ -178,7 +178,7 @@ def boot():
         q = "/var/lib/shadow/name.txt"
         with open(q, "w") as f:
             f.write(v["NAME"])
-        shutil.chown(q, USER, USER)
+        shutil.chown(q, USER)
     if v.get("WIFI_COUNTRY") and re.fullmatch(r"[A-Za-z]{2}", v["WIFI_COUNTRY"]):
         run("iw", "reg", "set", v["WIFI_COUNTRY"].upper(), ok=True)
     if v.get("WIFI_NAME"):

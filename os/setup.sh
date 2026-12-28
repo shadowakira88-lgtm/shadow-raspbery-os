@@ -9,16 +9,16 @@ apt-get install -y --no-install-recommends $(grep -v '^#' /tmp/build/os/packages
 
 # the user everything runs as (Raspberry Pi OS ships a "pi" user without a password)
 if id pi >/dev/null 2>&1; then
-  usermod -l shadow -d /home/shadow -m pi; groupmod -n shadow pi
+  usermod -l shadow -d /home/shadow -m pi; groupmod -n shadowpi pi   # Debian already has a "shadow" group, for /etc/shadow
 else
-  id shadow >/dev/null 2>&1 || useradd -m -s /bin/bash shadow
+  groupadd -g 1000 shadowpi; useradd -m -u 1000 -g shadowpi -s /bin/bash shadow
 fi
 [ "$(id -u shadow)" = 1000 ]
 passwd -l shadow
 usermod -aG video,render,input,audio,sudo,netdev shadow
 rm -f /etc/sudoers.d/010_pi-nopasswd
-install -d -o shadow -g shadow /home/shadow/Storage /home/shadow/Storage/{Downloads,Movies,Music,Photos,Documents}
-install -d -m 700 -o shadow -g shadow /var/lib/shadow
+install -d -o shadow -g shadowpi /home/shadow/Storage /home/shadow/Storage/{Downloads,Movies,Music,Photos,Documents}
+install -d -m 700 -o shadow -g shadowpi /var/lib/shadow
 install -d /media/shadow /opt/shadow/releases
 
 cp -r /tmp/build/app /opt/shadow/releases/$VERSION
