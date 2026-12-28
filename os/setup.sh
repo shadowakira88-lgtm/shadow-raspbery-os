@@ -57,9 +57,12 @@ install -d /etc/systemd/journald.conf.d
 printf '[Journal]\nStorage=volatile\nRuntimeMaxUse=32M\n' > /etc/systemd/journald.conf.d/shadow.conf
 
 C=/boot/firmware/cmdline.txt
-sed -i 's/ quiet//; s/ splash//; s/ console=tty1//; s/ plymouth[^ ]*//g' $C
-sed -i '1 s/$/ quiet loglevel=3 vt.global_cursor_default=0 consoleblank=0 cfg80211.ieee80211_regdom=MY/' $C
-printf '\n[all]\ndisable_splash=1\n' >> /boot/firmware/config.txt
+# console=tty1 must stay: the serial port is off on a Pi 4, and with no console at all the start ends in a kernel panic.
+# The start text stays visible too, so a Pi that gets stuck shows where.
+sed -i 's/ quiet//; s/ splash//; s/ plymouth[^ ]*//g' $C
+sed -i '1 s/$/ consoleblank=0 cfg80211.ieee80211_regdom=MY/' $C
+grep -q 'console=tty1' $C
+[ "$(wc -l < $C)" -le 1 ]
 cat > /boot/firmware/shadow-setup.txt <<'T'
 # Only needed when the Pi has no screen and no LAN cable.
 # Fill in, remove the # in front, save, then start the Pi.
