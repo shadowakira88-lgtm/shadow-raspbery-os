@@ -22,7 +22,7 @@ KEY = os.path.join(DATA, "key.pem")
 lock = threading.RLock()
 
 DEFAULTS = {
-    "name": "Shadow Pi NAS", "port": 8443, "readOnly": False, "remoteControl": True,
+    "name": "Shadow Pi NAS", "port": 8443, "readOnly": False, "remoteControl": True, "allowIntro": True,
     "wanPublish": False, "wanPort": 0, "ddns": "", "upnp": False,
     "peers": [], "favs": [], "hidden": [], "keymap": {}, "smb": False, "ssh": False,
 }

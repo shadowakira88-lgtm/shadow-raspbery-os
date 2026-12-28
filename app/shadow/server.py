@@ -195,6 +195,9 @@ class Api(Base):
             raise Err(str(e)) from e
         if p["id"] == cfg["id"]:
             raise Err("That is this device")
+        who = self.headers.get("X-Peer")
+        if who and who != p["id"] and not cfg.get("allowIntro", True):
+            raise Err("This device does not accept devices added by others", 403)
         old = config.peer(p["id"])
         if not old:
             config.save_peer(p)
@@ -436,7 +439,7 @@ class Ui(Base):
                        "msg": (on.get(p["id"]) or (0, 0, ""))[2], "platform": ((on.get(p["id"]) or (0, 0, 0, None))[3] or {}).get("platform")}
                       for p in config.peers()],
             "favs": cfg["favs"], "downloads": downloads.listing(), "transfers": sources.jobs, "playing": screen.now["title"],
-            "set": {k: cfg[k] for k in ("port", "readOnly", "remoteControl", "wanPublish", "wanPort", "ddns", "upnp", "smb", "ssh")},
+            "set": {k: cfg[k] for k in ("port", "readOnly", "remoteControl", "allowIntro", "wanPublish", "wanPort", "ddns", "upnp", "smb", "ssh")},
             "downloadsDir": os.path.join(config.INTERNAL, "Downloads"),
         }
 
@@ -519,11 +522,12 @@ class Ui(Base):
             raise Err(str(e)) from e
 
     def p_unpair(self, j): config.remove_peer(j["id"])
+    def p_link(self, j): return {"msg": peers.link(j["a"], j["b"])}
     def p_share(self, j): config.update_peer(j["id"], share=bool(j["on"]))
 
     def p_set(self, j):
         k, v = j["k"], j["v"]
-        if k in ("readOnly", "remoteControl", "wanPublish", "upnp"):
+        if k in ("readOnly", "remoteControl", "allowIntro", "wanPublish", "upnp"):
             config.update(**{k: bool(v)})
         elif k == "name":
             v = str(v).strip()[:40]

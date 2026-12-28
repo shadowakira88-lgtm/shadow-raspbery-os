@@ -186,6 +186,28 @@ def introduce(pid):
         pass
 
 
+def link(a_id, b_id):
+    """Makes two paired devices list each other (each is told about the other). Returns a short result text."""
+    a, b = config.peer(a_id), config.peer(b_id)
+    if not a or not b or a_id == b_id:
+        raise Err("Pick two different paired devices")
+
+    def tell(to, who):
+        body = json.dumps({"id": who["id"], "n": who["name"], "t": who["token"], "f": who["fp"], "a": who["addrs"]}).encode()
+        try:
+            jcall(to["id"], "POST", "pair", None, body)
+            return None
+        except Err as e:
+            return f"{to['name']}: {e}"
+        except (OSError, ValueError, http.client.HTTPException):
+            return f"{to['name']} cannot be reached"
+
+    errs = [e for e in (tell(a, b), tell(b, a)) if e]
+    if errs:
+        raise Err(". ".join(errs))
+    return f"{a['name']} and {b['name']} now list each other"
+
+
 def watch():
     """Keeps the online dots of the Home screen fresh."""
     while True:

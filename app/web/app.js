@@ -127,6 +127,7 @@ function peerMenu(id) {
   const p = S.peers.find(x => x.id === id);
   menu(p.name, [['folder_open', 'Open files', () => go({ v: 'files', src: id, path: '', root: '', rootName: p.name })],
     ['share_network', p.share ? 'Stop sharing my files with it' : 'Share my files with it', () => run(() => api('share', { id, on: !p.share }), p.share ? 'Sharing is off for ' + p.name : 'Sharing is on for ' + p.name)],
+    ...(S.peers.length > 1 ? [['plus_circle', 'Pair with another device', () => menu('Pair ' + p.name + ' with', S.peers.filter(x => x.id !== id).map(x => ['hard_drives', x.name, () => run(() => api('link', { a: id, b: x.id }), p.name + ' and ' + x.name + ' now list each other')]))]] : []),
     ['trash', 'Remove device', () => confirmBox(`Remove ${p.name}?`, 'It can still open this Pi with the code it has. To stop that, turn sharing off instead', 'Remove', () => run(() => api('unpair', { id })))]]);
 }
 
@@ -246,6 +247,7 @@ function settings() {
     ${pass('smb', 'Network folder for PC and TV', `Opens as \\\\${esc(lan)} in Windows`, `In Windows Explorer, open \\\\${esc(lan)}`)}</div></section>
   <section><h2>Sharing</h2><div class="list">${sw('readOnly', 'Read only', 'Paired devices can open files but not change them')}
     ${sw('remoteControl', 'Remote control', 'Paired phones can see and use this screen, even with no TV connected')}
+    ${sw('allowIntro', 'Let paired devices add other devices here', 'A paired device can tell this Pi about another paired device, so they list each other')}
     ${val('port', 'Port', 'Used on your own network', s.port)}</div></section>
   <section><h2>From outside your home</h2><div class="list">${sw('wanPublish', 'Let paired devices find this Pi', s.wanPublish ? esc(n.wan) : 'Publishes its internet address, never the pairing code')}
     ${val('wanPort', 'Outside port', `Forward this TCP port on the router to ${esc(lan)}, port ${s.port}`, s.wanPort || s.port)}
