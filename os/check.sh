@@ -58,6 +58,16 @@ done
 # switching them on and off from Settings
 sh_ /usr/local/sbin/shadow-ctl smb on && sh_ systemctl is-active smbd && sh_ /usr/local/sbin/shadow-ctl smb off || ok=
 sh_ /usr/local/sbin/shadow-ctl mount sda1 && ok= || true   # not a USB drive: must be refused
+# the update button: installs the newest published version over this one and must come back by itself
+ver() { curl -sf http://127.0.0.1:8080/ui/state | python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])'; }
+if curl -sfIL -o /dev/null https://github.com/shadowakira88-lgtm/shadow-raspbery-os/releases/latest/download/shadow-explorer.tar.gz; then
+  was=$(ver); new=$was
+  sh_ sudo -u shadow sudo -n /usr/local/sbin/shadow-ctl update || ok=
+  for _ in $(seq 40); do sleep 2; new=$(ver || echo $was); [ "$new" != "$was" ] && break; done
+  echo "update test: $was to $new"
+  [ "$new" != "$was" ] || ok=
+  sleep 8; sh_ systemctl is-active shadow shadow-ui || ok=
+fi
 cat "$OUT/versions.txt" "$OUT/failed.txt"; tail -40 "$OUT/journal.txt"
 machinectl poweroff shadowpi || true; sleep 6; machinectl terminate shadowpi || true; sleep 2
 umount -R "$W/m" "$W/base" || true; losetup -d "$L" || true

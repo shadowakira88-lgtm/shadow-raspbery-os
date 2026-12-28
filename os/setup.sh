@@ -37,6 +37,9 @@ systemctl disable userconfig.service 2>/dev/null || true
 systemctl mask userconfig.service
 rm -f /etc/systemd/system/getty@tty1.service.d/autologin.conf /etc/ssh/sshd_config.d/rename_user.conf
 ln -sfn /usr/share/zoneinfo/Asia/Kuala_Lumpur /etc/localtime; echo Asia/Kuala_Lumpur > /etc/timezone
+# Raspberry Pi OS ships with Wi-Fi off until a country is chosen; ours is set below
+cat /var/lib/NetworkManager/NetworkManager.state || true
+rm -f /var/lib/NetworkManager/NetworkManager.state
 for f in /var/lib/systemd/rfkill/*; do [ -f "$f" ] && echo 0 > "$f"; done
 systemctl enable shadow shadow-ui shadow-boot NetworkManager avahi-daemon systemd-timesyncd
 # closed until switched on in Settings; the preset keeps the first start from turning them on again
