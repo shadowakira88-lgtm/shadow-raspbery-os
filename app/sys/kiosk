@@ -1,0 +1,26 @@
+#!/bin/bash
+# Runs the screen. With a TV on HDMI it draws there; without one it draws in memory only, so a phone can still see
+# and use it with Remote control. When a TV is plugged in or taken away it starts again on the right one.
+monitor() {
+  local s
+  for s in /sys/class/drm/card*-HDMI-A-*/status; do
+    [ "$(cat "$s" 2>/dev/null)" = connected ] && return 0
+  done
+  return 1
+}
+for _ in 1 2 3 4 5 6 7 8; do monitor && break; sleep 1; done
+if monitor; then was=1; else was=0; export WLR_BACKENDS=${SHADOW_BACKENDS:-headless,libinput} WLR_HEADLESS_OUTPUTS=1; fi
+export WLR_LIBINPUT_NO_DEVICES=1 XCURSOR_SIZE=32
+cage -d -s -m last -- "$(dirname "$0")/session" &
+cage=$!
+trap 'kill $cage 2>/dev/null' TERM INT
+n=0
+while kill -0 $cage 2>/dev/null; do
+  if monitor; then is=1; else is=0; fi
+  if [ $is != $was ]; then n=$((n + 1)); else n=0; fi
+  # a TV that switches inputs drops out for a moment: wait before leaving it
+  if [ $is = 1 ] && [ $n -ge 2 ] || [ $n -ge 10 ]; then kill $cage; break; fi
+  sleep 2 &
+  wait $!
+done
+wait $cage

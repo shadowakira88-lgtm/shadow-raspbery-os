@@ -1,0 +1,307 @@
+#!/usr/bin/python3 -I
+"""The few things Shadow Explorer needs root for. Runs through sudo; every argument is checked here."""
+import hashlib
+import json
+import os
+import pwd
+import re
+import secrets
+import shutil
+import subprocess
+import sys
+import tarfile
+import time
+import urllib.request
+
+REPO = "https://github.com/shadowakira88-lgtm/shadow-raspbery-os/releases/latest/download/"
+MEDIA, BOOT, OPT, USER = "/media/shadow", "/boot/firmware", "/opt/shadow", "shadow"
+
+
+def die(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(1)
+
+
+def run(*a, ok=False, **k):
+    r = subprocess.run(a, capture_output=True, text=True, **k)
+    if r.returncode and not ok:
+        die((r.stderr.strip() or r.stdout.strip() or f"{a[0]} failed").splitlines()[-1])
+    return r
+
+
+def usb_part(dev):
+    """Only partitions of USB disks that do not hold this system."""
+    if not re.fullmatch(r"sd[a-z]{1,2}\d{0,3}", dev):
+        die("Unknown drive")
+    disk = re.match(r"sd[a-z]+", dev)[0]
+    d = json.loads(run("lsblk", "-J", "-o", "NAME,TRAN,FSTYPE,LABEL,MOUNTPOINTS", "/dev/" + disk).stdout)["blockdevices"][0]
+    kids = d.get("children") or [d]
+    mounts = [m for k in kids + [d] for m in (k.get("mountpoints") or []) if m]
+    if d.get("tran") != "usb" or any(not m.startswith(MEDIA + "/") for m in mounts):
+        die("That is not a removable USB drive")
+    k = next((k for k in kids if k["name"] == dev), None) or die("Unknown drive")
+    return disk, k, mounts
+
+
+def mount(dev):
+    _, k, _ = usb_part(dev)
+    if any(k.get("mountpoints") or []):
+        return
+    fs = k.get("fstype")
+    label = re.sub(r"[^\w .()-]", "_", k.get("label") or "").strip(" .") or f"USB drive {dev}"
+    at, i = os.path.join(MEDIA, label), 2
+    while os.path.ismount(at) or (os.path.isdir(at) and os.listdir(at)):
+        at = os.path.join(MEDIA, f"{label} {i}")
+        i += 1
+    os.makedirs(at, exist_ok=True)
+    u = pwd.getpwnam(USER)
+    own = f"uid={u.pw_uid},gid={u.pw_gid},umask=022"
+    base = "nosuid,nodev,noexec,noatime"
+    ways = {"vfat": [("vfat", f"{base},{own},utf8=1,flush")], "exfat": [("exfat", f"{base},{own}")],
+            "ntfs": [("ntfs3", f"{base},{own}"), ("ntfs-3g", f"{base},{own},big_writes")]}.get(fs, [(fs, base)])
+    r = None
+    for t, o in ways:
+        r = subprocess.run(["mount", "-t", t, "-o", o, "/dev/" + dev, at], capture_output=True, text=True)
+        if r.returncode == 0:
+            break
+    else:
+        os.rmdir(at)
+        die(f"This drive could not be opened ({fs}). Check it on a PC first")
+    s = os.stat(at)
+    if fs.startswith("ext") or fs == "btrfs":
+        if s.st_uid == 0 and not s.st_mode & 0o002:
+            os.chown(at, u.pw_uid, u.pw_gid)  # only the top folder, so new files can be saved there
+
+
+def eject(dev):
+    disk, _, mounts = usb_part(dev)
+    os.sync()
+    for m in mounts:
+        r = subprocess.run(["umount", m], capture_output=True, text=True)
+        if r.returncode:
+            die("The drive is still in use. Stop the video or download first")
+    tidy()
+    with open(f"/sys/block/{disk}/device/delete", "w") as f:
+        f.write("1")
+
+
+def tidy():
+    for n in os.listdir(MEDIA):
+        p = os.path.join(MEDIA, n)
+        if os.path.ismount(p):
+            try:
+                os.listdir(p)
+                continue
+            except OSError:  # the drive was pulled out
+                subprocess.run(["umount", "-l", p], capture_output=True)
+        try:
+            os.rmdir(p)
+        except OSError:
+            pass
+
+
+def wifi_connect(ssid, pw):
+    if not ssid or ssid.startswith("-") or len(ssid) > 32 or "\n" in ssid or "\n" in pw:
+        die("That network name cannot be used")
+    run("nmcli", "radio", "wifi", "on")
+    run("nmcli", "connection", "delete", "id", ssid, ok=True)
+    r = run("nmcli", "--wait", "45", "device", "wifi", "connect", ssid, *(["password", pw] if pw else []), ok=True)
+    if r.returncode:
+        run("nmcli", "connection", "delete", "id", ssid, ok=True)
+        t = r.stderr + r.stdout
+        die("The password is wrong" if "ecrets" in t or "802-11" in t else "Could not connect to that network")
+
+
+def password():
+    return "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(12))
+
+
+def ssh(on):
+    if on:
+        p = password()
+        run("chpasswd", input=f"{USER}:{p}")
+        run("ssh-keygen", "-A")
+        run("systemctl", "enable", "--now", "ssh")
+        print(p)
+    else:
+        run("systemctl", "disable", "--now", "ssh")
+        run("passwd", "-l", USER)
+
+
+def smb(on):
+    if on:
+        p = password()
+        run("smbpasswd", "-a", "-s", USER, input=f"{p}\n{p}\n")
+        run("systemctl", "enable", "--now", "smbd")
+        print(p)
+    else:
+        run("systemctl", "disable", "--now", "smbd")
+
+
+def bootinfo(code):
+    code = code.strip()
+    if not re.fullmatch(r"ELX1-[\w-]{50,4000}", code) or not os.path.ismount(BOOT):
+        die("Bad code")
+    p = os.path.join(BOOT, "SHADOW-PAIR.html")
+    if os.path.exists(p) and code in open(p).read():
+        return
+    svg = run("qrencode", "-t", "SVG", "-l", "L", "-m", "2", "--svg-path", "-o", "-", input=code).stdout
+    with open(p, "w") as f:
+        f.write("<!doctype html><meta charset=utf-8><title>Shadow Pi pairing code</title>"
+                "<body style='font:16px sans-serif;max-width:640px;margin:24px auto'><h1>Pair with this Pi</h1>"
+                "<p>In Shadow Explorer on the phone: Add device, Scan QR. Keep this file private, "
+                "it opens the files on the Pi.</p>" + svg[svg.index("<svg"):] +
+                f"<p>Code</p><textarea readonly style='width:100%;height:120px'>{code}</textarea>")
+
+
+def grow():
+    """Uses the whole SD card (does nothing when it is already full size)."""
+    src = run("findmnt", "-no", "SOURCE", "/").stdout.strip()
+    m = re.fullmatch(r"(/dev/(?:mmcblk\d+|nvme\d+n\d+)p|/dev/sd[a-z]+)(\d+)", src)
+    if m:
+        disk = m[1][:-1] if m[1].endswith("p") else m[1]
+        if run("growpart", disk, m[2], ok=True).returncode == 0:
+            run("resize2fs", src, ok=True)
+
+
+def boot():
+    grow()
+    run("rfkill", "unblock", "all", ok=True)
+    tidy()
+    p = os.path.join(BOOT, "shadow-setup.txt")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8-sig", errors="replace") as f:
+        text = f.read()
+    v = {k.strip().upper(): x.strip() for k, eq, x in (l.partition("=") for l in text.splitlines()) if eq and not k.strip().startswith("#")}
+    if v.get("NAME"):
+        q = "/var/lib/shadow/name.txt"
+        with open(q, "w") as f:
+            f.write(v["NAME"])
+        shutil.chown(q, USER, USER)
+    if v.get("WIFI_COUNTRY") and re.fullmatch(r"[A-Za-z]{2}", v["WIFI_COUNTRY"]):
+        run("iw", "reg", "set", v["WIFI_COUNTRY"].upper(), ok=True)
+    if v.get("WIFI_NAME"):
+        ssid, pw = v["WIFI_NAME"], v.get("WIFI_PASSWORD", "")
+        run("nmcli", "connection", "delete", "id", ssid, ok=True)
+        sec = ["wifi-sec.key-mgmt", "wpa-psk", "wifi-sec.psk", pw] if pw else []
+        r = run("nmcli", "connection", "add", "type", "wifi", "con-name", ssid, "ifname", "*", "ssid", ssid, *sec, ok=True)
+        if r.returncode:
+            with open(os.path.join(BOOT, "shadow-setup-error.txt"), "w") as f:
+                f.write("Wi-Fi was not saved: " + r.stderr)
+            return
+    # the password does not stay readable on the card, and the file does not undo later changes
+    with open(p, "w") as f:
+        f.write("# Used on first start. Fill in again to change (remove the #):\n# NAME=Shadow Pi NAS\n"
+                "# WIFI_NAME=\n# WIFI_PASSWORD=\n# WIFI_COUNTRY=MY\n")
+
+
+def get(name):
+    with urllib.request.urlopen(REPO + name, timeout=60) as r:
+        return r.read(200 << 20)
+
+
+def install(data):
+    rel = os.path.join(OPT, "releases")
+    os.makedirs(rel, exist_ok=True)
+    tmp = os.path.join(rel, ".new")
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+    tgz = os.path.join(rel, ".new.tar.gz")
+    with open(tgz, "wb") as f:
+        f.write(data)
+    with tarfile.open(tgz) as t:
+        t.extractall(tmp, filter="data")
+    os.remove(tgz)
+    ver = open(os.path.join(tmp, "VERSION")).read().strip()
+    if not ver.isdigit():
+        die("The update is damaged")
+    to = os.path.join(rel, ver)
+    if os.path.realpath(os.path.join(OPT, "current")) == to:
+        shutil.rmtree(tmp)
+        die("This version is already installed")
+    shutil.rmtree(to, ignore_errors=True)
+    os.rename(tmp, to)
+    return to
+
+
+def link(to):
+    tmp = os.path.join(OPT, "current.new")
+    if os.path.lexists(tmp):
+        os.remove(tmp)
+    os.symlink(to, tmp)
+    os.replace(tmp, os.path.join(OPT, "current"))
+
+
+def update():
+    try:
+        want = get("shadow-explorer.tar.gz.sha256").decode().split()[0]
+        data = get("shadow-explorer.tar.gz")
+    except OSError as e:
+        die(f"Could not download the update ({e})")
+    if hashlib.sha256(data).hexdigest() != want:
+        die("The download was damaged. Try again")
+    old = os.path.realpath(os.path.join(OPT, "current"))
+    link(install(data))
+    # runs outside this service, because the service is restarted by it
+    run("systemd-run", "--collect", "--on-active=1", os.path.join(OPT, "current/sys/shadow-ctl"), "switch", os.path.basename(old))
+
+
+def healthy():
+    for _ in range(40):
+        time.sleep(1)
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:8080/ui/state", timeout=5) as r:
+                if r.status == 200:
+                    return True
+        except OSError:
+            pass
+    return False
+
+
+def switch(old):
+    back = os.path.join(OPT, "releases", old)
+    subprocess.run([os.path.join(OPT, "current/sys/install.sh")])
+    subprocess.run(["systemctl", "restart", "shadow"])
+    if not healthy() and os.path.isdir(back):
+        link(back)
+        subprocess.run([os.path.join(OPT, "current/sys/install.sh")])
+        subprocess.run(["systemctl", "restart", "shadow"])
+    subprocess.run(["systemctl", "restart", "shadow-ui"])
+    keep = {os.path.realpath(os.path.join(OPT, "current")), back}
+    for n in os.listdir(os.path.join(OPT, "releases")):
+        p = os.path.join(OPT, "releases", n)
+        if p not in keep:
+            shutil.rmtree(p, ignore_errors=True)
+
+
+def main(a):
+    os.umask(0o022)
+    cmd, arg = (a + ["", ""])[:2]
+    on = arg == "on"
+    if arg not in ("on", "off") and cmd in ("ssh", "smb", "wifi-radio"):
+        die("Say on or off")
+    if cmd == "mount": mount(arg)
+    elif cmd == "eject": eject(arg)
+    elif cmd == "tidy": tidy()
+    elif cmd == "wifi-scan":
+        print(run("nmcli", "-t", "-f", "IN-USE,SIGNAL,SECURITY,SSID", "device", "wifi", "list", "--rescan", "yes").stdout, end="")
+    elif cmd == "wifi-connect":
+        j = json.load(sys.stdin)
+        wifi_connect(str(j["ssid"]), str(j["password"]))
+    elif cmd == "wifi-radio": run("nmcli", "radio", "wifi", arg)
+    elif cmd == "ssh": ssh(on)
+    elif cmd == "smb": smb(on)
+    elif cmd == "bootinfo": bootinfo(sys.stdin.read(8192))
+    elif cmd == "boot": boot()
+    elif cmd == "update": update()
+    elif cmd == "switch" and re.fullmatch(r"\d+", arg): switch(arg)
+    elif cmd == "power" and arg == "off": run("systemctl", "poweroff")
+    elif cmd == "power" and arg == "restart": run("systemctl", "reboot")
+    else: die("Unknown command")
+
+
+if __name__ == "__main__":
+    if os.geteuid():
+        die("Needs root")
+    main(sys.argv[1:])

@@ -1,0 +1,71 @@
+name: Build Shadow Pi OS
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends parted xz-utils systemd-container ffmpeg qrencode
+          pip install --break-system-packages libtorrent || sudo apt-get install -y python3-libtorrent
+
+      - name: Test Shadow Explorer
+        run: |
+          python3 -W ignore tests/test_all.py
+          sudo modprobe uinput || true
+          pip install --break-system-packages evdev || sudo apt-get install -y python3-evdev
+          sudo -E "$(which python3)" tests/test_gamepad.py
+
+      - name: Build the image
+        run: |
+          sudo os/build.sh ${{ github.run_number }} ShadowPiOS.img 2>&1 | tee build.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Start the image and check it
+        run: |
+          sudo os/check.sh ShadowPiOS.img check 2>&1 | tee check.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Pack
+        run: |
+          echo ${{ github.run_number }} > app/VERSION
+          rm -rf app/shadow/__pycache__
+          tar --owner=0 --group=0 -czf shadow-explorer.tar.gz -C app .
+          sha256sum shadow-explorer.tar.gz > shadow-explorer.tar.gz.sha256
+          xz -T0 -6 --stdout ShadowPiOS.img > ShadowPiOS.img.xz
+          sha256sum ShadowPiOS.img.xz > ShadowPiOS.img.xz.sha256
+          ls -lh *.xz *.gz
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" ShadowPiOS.img.xz ShadowPiOS.img.xz.sha256 shadow-explorer.tar.gz shadow-explorer.tar.gz.sha256 \
+            --target "${{ github.sha }}" --title "Shadow Pi OS 1.0.${{ github.run_number }}" --latest \
+            --notes "ShadowPiOS.img.xz is for a new SD card. A Pi that already runs Shadow Pi OS updates itself in Settings."
+
+      - name: Save the logs
+        if: always()
+        run: |
+          sudo chown -R "$USER" . || true
+          mkdir -p /tmp/l; cp -r build.log check.log check /tmp/l/ 2>/dev/null || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git checkout -q --orphan ci-log; git rm -rfq --cached .
+          mkdir -p ci; cp -r /tmp/l/. ci/; git add -f ci
+          git commit -qm "ci log run ${{ github.run_number }}"; git push -qf origin ci-log

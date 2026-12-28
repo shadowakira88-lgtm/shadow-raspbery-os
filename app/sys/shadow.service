@@ -1,0 +1,19 @@
+[Unit]
+Description=Shadow Explorer
+After=shadow-boot.service NetworkManager.service avahi-daemon.service
+Wants=avahi-daemon.service
+
+[Service]
+User=shadow
+SupplementaryGroups=video render input audio
+Environment=PYTHONUNBUFFERED=1 OPENSSL_CONF=/opt/shadow/current/sys/openssl.cnf XDG_RUNTIME_DIR=/run/user/1000
+StateDirectory=shadow
+StateDirectoryMode=0700
+WorkingDirectory=/opt/shadow/current
+ExecStart=/usr/bin/python3 -m shadow
+Restart=always
+RestartSec=3
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

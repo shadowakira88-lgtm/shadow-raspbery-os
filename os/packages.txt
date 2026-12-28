@@ -1,0 +1,8 @@
+# screen
+cage chromium grim wlr-randr mpv xdg-user-dirs fonts-roboto fonts-noto-core libgl1-mesa-dri
+# Shadow Explorer
+python3 python3-evdev python3-libtorrent python3-pil ffmpeg qrencode avahi-daemon avahi-utils miniupnpc nodejs sudo openssl curl
+# drives and network
+exfatprogs ntfs-3g dosfstools btrfs-progs hfsprogs cloud-guest-utils samba network-manager rfkill iw
+# keeps security fixes coming in by itself
+unattended-upgrades

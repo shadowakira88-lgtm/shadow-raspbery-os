@@ -1,0 +1,20 @@
+#!/bin/bash
+# Inside the screen: tells the server where it is, then shows its page.
+echo "$WAYLAND_DISPLAY" > "$XDG_RUNTIME_DIR/shadow-wayland"
+# a 4K desktop is too heavy for the Pi 4; the TV scales 1080p up by itself
+wlr-randr --json 2>/dev/null | python3 -c '
+import json, subprocess, sys
+for o in json.load(sys.stdin):
+    cur = next((m for m in o["modes"] if m.get("current")), None)
+    ok = sorted((m for m in o["modes"] if (m["width"], m["height"]) == (1920, 1080)), key=lambda m: abs(m["refresh"] - 60))
+    if cur and cur["width"] > 1920 and ok:
+        subprocess.run(["wlr-randr", "--output", o["name"], "--mode", "1920x1080@%.3f" % ok[0]["refresh"]])
+' || true
+until curl -sf -o /dev/null http://127.0.0.1:8080/; do sleep 0.5; done
+while kill -0 $PPID 2>/dev/null; do   # stops with the compositor
+  ${SHADOW_BROWSER:-chromium} --kiosk --incognito --ozone-platform=wayland --no-first-run --no-default-browser-check \
+    --disable-features=Translate,MediaRouter,OptimizationHints --disable-component-update --disable-background-networking \
+    --disable-sync --password-store=basic --overscroll-history-navigation=0 --disable-pinch --noerrdialogs --hide-crash-restore-bubble \
+    --user-data-dir="$XDG_RUNTIME_DIR/shadow-browser" $SHADOW_BROWSER_FLAGS http://127.0.0.1:8080/
+  sleep 1
+done

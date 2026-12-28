@@ -1,0 +1,9 @@
+# The Pi 4 has no AES hardware, ChaCha20 is several times faster on it. Paired devices accept both.
+openssl_conf = o
+[o]
+ssl_conf = s
+[s]
+system_default = d
+[d]
+Ciphersuites = TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384
+Options = ServerPreference

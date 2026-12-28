@@ -1,0 +1,13 @@
+[Unit]
+Description=Shadow Pi first steps (card size, Wi-Fi from the card)
+After=NetworkManager.service local-fs.target
+Before=shadow.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/shadow-ctl boot
+RemainAfterExit=yes
+StateDirectory=shadow
+
+[Install]
+WantedBy=multi-user.target

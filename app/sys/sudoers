@@ -1,0 +1,2 @@
+Defaults!/usr/local/sbin/shadow-ctl !requiretty
+shadow ALL=(root) NOPASSWD: /usr/local/sbin/shadow-ctl
