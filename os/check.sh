@@ -20,12 +20,12 @@ StandardInput=null
 UtmpIdentifier=
 T
 sed -i '/boot\/firmware/d' "$W/m/etc/fstab"; sed -i '/ \/ /d' "$W/m/etc/fstab"
-systemd-nspawn -q -b -D "$W/m" -M shadowpi --network-veth=no > "$OUT/boot.log" 2>&1 &
+systemd-nspawn -q -b -D "$W/m" -M shadowpi > "$OUT/boot.log" 2>&1 &
 sleep 5
 ok=
 for _ in $(seq 90); do curl -sf http://127.0.0.1:8080/ui/state > "$OUT/state.json" && ok=1 && break; sleep 2; done
 sh_() { systemd-run -q -M shadowpi --pipe --wait "$@"; }
-for _ in $(seq 45); do sh_ test -e /run/user/1000/shadow-wayland && break; sleep 2; done
+for _ in $(seq 20); do sh_ test -e /run/user/1000/shadow-wayland && break; sleep 2; done
 sleep 25
 sh_ systemctl --no-pager --failed > "$OUT/failed.txt" || true
 sh_ journalctl --no-pager -b -u shadow -u shadow-ui -u shadow-boot > "$OUT/journal.txt" || true
