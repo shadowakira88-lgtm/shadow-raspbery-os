@@ -40,6 +40,12 @@ print(api("info")); print(api("rc-info"))
 s, d = api("rc-frame?w=1280&q=80")
 print("picture", s, len(d)); open(sys.argv[2] + "/screen.jpg", "wb").write(d)
 P
+for u in ssh.service ssh.socket smbd.service; do
+  if sh_ systemctl is-enabled $u || sh_ systemctl is-active $u; then echo "$u must be off"; ok=; fi
+done
+# switching them on and off from Settings
+sh_ /usr/local/sbin/shadow-ctl smb on && sh_ systemctl is-active smbd && sh_ /usr/local/sbin/shadow-ctl smb off || ok=
+sh_ /usr/local/sbin/shadow-ctl mount sda1 && ok= || true   # not a USB drive: must be refused
 cat "$OUT/versions.txt" "$OUT/failed.txt"; tail -40 "$OUT/journal.txt"
 machinectl poweroff shadowpi || true; sleep 6; machinectl terminate shadowpi || true; sleep 2
 umount -R "$W/m" "$W/base" || true; losetup -d "$L" || true

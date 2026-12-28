@@ -39,7 +39,13 @@ rm -f /etc/systemd/system/getty@tty1.service.d/autologin.conf /etc/ssh/sshd_conf
 ln -sfn /usr/share/zoneinfo/Asia/Kuala_Lumpur /etc/localtime; echo Asia/Kuala_Lumpur > /etc/timezone
 for f in /var/lib/systemd/rfkill/*; do [ -f "$f" ] && echo 0 > "$f"; done
 systemctl enable shadow shadow-ui shadow-boot NetworkManager avahi-daemon systemd-timesyncd
-systemctl disable ssh smbd nmbd samba-ad-dc winbind 2>/dev/null || true
+# closed until switched on in Settings; the preset keeps the first start from turning them on again
+OFF="ssh.service ssh.socket smbd.service nmbd.service samba-ad-dc.service winbind.service"
+install -d /etc/systemd/system-preset
+for u in $OFF; do
+  echo "disable $u" >> /etc/systemd/system-preset/00-shadow.preset
+  systemctl disable $u 2>/dev/null || true
+done
 systemctl disable getty@tty1 || true
 systemctl set-default multi-user.target
 

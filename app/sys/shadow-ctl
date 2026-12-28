@@ -121,10 +121,11 @@ def ssh(on):
         p = password()
         run("chpasswd", input=f"{USER}:{p}")
         run("ssh-keygen", "-A")
-        run("systemctl", "enable", "--now", "ssh")
+        run("systemctl", "enable", "--now", "ssh.service")
         print(p)
     else:
-        run("systemctl", "disable", "--now", "ssh")
+        run("systemctl", "disable", "--now", "ssh.service")
+        run("systemctl", "disable", "--now", "ssh.socket", ok=True)
         run("passwd", "-l", USER)
 
 
