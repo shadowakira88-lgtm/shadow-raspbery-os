@@ -11,7 +11,7 @@ for o in json.load(sys.stdin):
         subprocess.run(["wlr-randr", "--output", o["name"], "--mode", "1920x1080@%.3f" % ok[0]["refresh"]])
 ' || true
 until curl -sf -o /dev/null http://127.0.0.1:8080/; do sleep 0.5; done
-while kill -0 $PPID 2>/dev/null; do   # stops with the compositor
+while wlr-randr >/dev/null 2>&1; do   # ends when the compositor has gone; it waits for this script
   ${SHADOW_BROWSER:-chromium} --kiosk --incognito --ozone-platform=wayland --no-first-run --no-default-browser-check \
     --disable-features=Translate,MediaRouter,OptimizationHints --disable-component-update --disable-background-networking \
     --disable-sync --password-store=basic --overscroll-history-navigation=0 --disable-pinch --noerrdialogs --hide-crash-restore-bubble \

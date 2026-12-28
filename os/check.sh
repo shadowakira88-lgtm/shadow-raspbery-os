@@ -66,7 +66,9 @@ if curl -sfIL -o /dev/null https://github.com/shadowakira88-lgtm/shadow-raspbery
   for _ in $(seq 40); do sleep 2; new=$(ver || echo $was); [ "$new" != "$was" ] && break; done
   echo "update test: $was to $new"
   [ "$new" != "$was" ] || ok=
-  sleep 8; sh_ systemctl is-active shadow shadow-ui || ok=
+  t=$SECONDS; back=
+  for _ in $(seq 20); do sleep 1; [ "$(sh_ systemctl is-active shadow shadow-ui | xargs)" = "active active" ] && back=1 && break; done
+  echo "screen back after $((SECONDS - t)) s"; [ -n "$back" ] || ok=
 fi
 cat "$OUT/versions.txt" "$OUT/failed.txt"; tail -40 "$OUT/journal.txt"
 machinectl poweroff shadowpi || true; sleep 6; machinectl terminate shadowpi || true; sleep 2

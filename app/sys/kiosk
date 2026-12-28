@@ -13,13 +13,14 @@ if monitor; then was=1; else was=0; export WLR_BACKENDS=${SHADOW_BACKENDS:-headl
 export WLR_LIBINPUT_NO_DEVICES=1 XCURSOR_SIZE=32
 cage -d -s -m last -- "$(dirname "$0")/session" &
 cage=$!
-trap 'kill $cage 2>/dev/null' TERM INT
+stop() { kill $cage 2>/dev/null; (sleep 4; kill -9 $cage 2>/dev/null) & }
+trap stop TERM INT
 n=0
 while kill -0 $cage 2>/dev/null; do
   if monitor; then is=1; else is=0; fi
   if [ $is != $was ]; then n=$((n + 1)); else n=0; fi
   # a TV that switches inputs drops out for a moment: wait before leaving it
-  if [ $is = 1 ] && [ $n -ge 2 ] || [ $n -ge 10 ]; then kill $cage; break; fi
+  if [ $is = 1 ] && [ $n -ge 2 ] || [ $n -ge 10 ]; then stop; break; fi
   sleep 2 &
   wait $!
 done

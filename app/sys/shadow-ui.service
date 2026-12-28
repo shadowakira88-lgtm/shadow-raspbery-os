@@ -19,6 +19,7 @@ UtmpMode=user
 ExecStart=/opt/shadow/current/sys/kiosk
 Restart=always
 RestartSec=2
+TimeoutStopSec=10
 
 [Install]
 WantedBy=multi-user.target
