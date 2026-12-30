@@ -249,6 +249,7 @@ function settings() {
     ${sw('remoteControl', 'Remote control', 'Paired phones can see and use this screen, even with no TV connected')}
     ${sw('allowIntro', 'Let paired devices add other devices here', 'A paired device can tell this Pi about another paired device, so they list each other')}
     ${val('port', 'Port', 'Used on your own network', s.port)}</div></section>
+  <section><h2>Hidden from paired devices</h2><div class="list">${(S.hiddenShare || []).length ? S.hiddenShare.map((h, i) => row('hs' + i, esc(h), '', '<span class="val">Show</span>', () => run(() => api('unhide-share', { path: h }), 'Visible again'))).join('') : row('hs-none', 'None', 'Paired phones can hide a storage or folder of this Pi', '')}</div></section>
   <section><h2>From outside your home</h2><div class="list">${sw('wanPublish', 'Let paired devices find this Pi', s.wanPublish ? esc(n.wan) : 'Publishes its internet address, never the pairing code')}
     ${val('wanPort', 'Outside port', `Forward this TCP port on the router to ${esc(lan)}, port ${s.port}`, s.wanPort || s.port)}
     ${sw('upnp', 'Open the port by itself', s.upnp ? esc(n.upnp) : 'Asks the router with UPnP')}

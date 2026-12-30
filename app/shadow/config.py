@@ -24,7 +24,7 @@ lock = threading.RLock()
 DEFAULTS = {
     "name": "Shadow Pi NAS", "port": 8443, "readOnly": False, "remoteControl": True, "allowIntro": True,
     "wanPublish": False, "wanPort": 0, "ddns": "", "upnp": False,
-    "peers": [], "favs": [], "hidden": [], "keymap": {}, "smb": False, "ssh": False,
+    "peers": [], "favs": [], "hidden": [], "hiddenShare": [], "keymap": {}, "smb": False, "ssh": False,
 }
 cfg = {}
 

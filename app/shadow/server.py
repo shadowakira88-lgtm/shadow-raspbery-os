@@ -185,7 +185,7 @@ class Api(Base):
 
     def a_info(self):
         return {"id": cfg["id"], "name": cfg["name"], "ver": 4, "dl": 1, "yt": 1, "torrent": 1, "platform": "linux",
-                "ro": cfg["readOnly"], "roots": files.roots(), "addrs": net.addresses()}
+                "ro": cfg["readOnly"], "roots": [r for r in files.roots() if r["p"] not in cfg.get("hiddenShare", [])], "addrs": net.addresses()}
 
     def a_pair(self):
         self.post()
@@ -205,7 +205,9 @@ class Api(Base):
             config.update_peer(p["id"], addrs=list(dict.fromkeys(p["addrs"] + old["addrs"]))[:8])
         return {"name": cfg["name"]}
 
-    def a_list(self): return {"entries": files.listdir(self.need("path"))}
+    def a_list(self):
+        hs = set(cfg.get("hiddenShare", []))
+        return {"entries": [e for e in files.listdir(self.need("path")) if not (e.get("d") and os.path.join(files.jail(self.need("path")), e["n"]) in hs)]}
     def a_stat(self): return files.stat(self.need("path"))
 
     def a_get(self):
@@ -231,7 +233,10 @@ class Api(Base):
     def a_rename(self): self.post(); files.rename(self.need("path"), self.need("to"))
     def a_copy(self): self.post(); files.copy(self.need("path"), self.need("to"))
     def a_delete(self): self.post(); files.delete(self.need("path"), self.q.get("recursive") == "1")
-    def a_hide(self): self.post(); files.set_hidden(self.need("path"), self.q.get("on") != "0")
+    def a_hide(self):
+        self.post()
+        if self.q.get("mode") == "share": files.set_share_hidden(self.need("path"), self.q.get("on") != "0")
+        else: files.set_hidden(self.need("path"), self.q.get("on") != "0")
 
     def a_apps(self):
         v = config.version()
@@ -438,7 +443,7 @@ class Ui(Base):
             "peers": [{"id": p["id"], "name": p["name"], "share": p.get("share", True), "online": on.get(p["id"], (None,))[0],
                        "msg": (on.get(p["id"]) or (0, 0, ""))[2], "platform": ((on.get(p["id"]) or (0, 0, 0, None))[3] or {}).get("platform")}
                       for p in config.peers()],
-            "favs": cfg["favs"], "downloads": downloads.listing(), "transfers": sources.jobs, "playing": screen.now["title"],
+            "hiddenShare": cfg.get("hiddenShare", []), "favs": cfg["favs"], "downloads": downloads.listing(), "transfers": sources.jobs, "playing": screen.now["title"],
             "set": {k: cfg[k] for k in ("port", "readOnly", "remoteControl", "allowIntro", "wanPublish", "wanPort", "ddns", "upnp", "smb", "ssh")},
             "downloadsDir": os.path.join(config.INTERNAL, "Downloads"),
         }
@@ -523,6 +528,7 @@ class Ui(Base):
 
     def p_unpair(self, j): config.remove_peer(j["id"])
     def p_link(self, j): return {"msg": peers.link(j["a"], j["b"])}
+    def p_unhide_share(self, j): files.set_share_hidden(j["path"], False)
     def p_share(self, j): config.update_peer(j["id"], share=bool(j["on"]))
 
     def p_set(self, j):

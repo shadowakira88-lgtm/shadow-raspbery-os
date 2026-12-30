@@ -189,6 +189,14 @@ def set_hidden(path, on):
         config.update(hidden=sorted(s))
 
 
+def set_share_hidden(path, on):
+    p = jail(path, True)
+    with config.lock:
+        s = set(cfg.get("hiddenShare", []))
+        (s.add if on else s.discard)(p)
+        config.update(hiddenShare=sorted(s))
+
+
 def unique(folder, name):
     p = os.path.join(folder, name)
     base, dot, e = name.rpartition(".")
