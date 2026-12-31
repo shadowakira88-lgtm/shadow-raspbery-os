@@ -1,0 +1,232 @@
++ IMG=ShadowPiOS.img
++ OUT=check
++ mkdir -p check
++ sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+kernel.apparmor_restrict_unprivileged_userns = 0
+++ losetup -Prf --show ShadowPiOS.img
++ L=/dev/loop0
+++ mktemp -d
++ W=/tmp/tmp.FvP5IpIyeY
++ mkdir -p /tmp/tmp.FvP5IpIyeY/base /tmp/tmp.FvP5IpIyeY/up /tmp/tmp.FvP5IpIyeY/work /tmp/tmp.FvP5IpIyeY/m
++ mount -o ro,noload /dev/loop0p2 /tmp/tmp.FvP5IpIyeY/base
++ mount -t overlay overlay -o lowerdir=/tmp/tmp.FvP5IpIyeY/base,upperdir=/tmp/tmp.FvP5IpIyeY/up,workdir=/tmp/tmp.FvP5IpIyeY/work /tmp/tmp.FvP5IpIyeY/m
++ mkdir -p /tmp/tmp.FvP5IpIyeY/m/etc/systemd/system/shadow-ui.service.d
++ cat
++ sed -i '/boot\/firmware/d' /tmp/tmp.FvP5IpIyeY/m/etc/fstab
++ sed -i '/ \/ /d' /tmp/tmp.FvP5IpIyeY/m/etc/fstab
++ sleep 5
++ systemd-nspawn -q -b -D /tmp/tmp.FvP5IpIyeY/m -M shadowpi
++ ok=
+++ seq 90
++ for _ in $(seq 90)
++ curl -sf http://127.0.0.1:8080/ui/state
++ ok=1
++ break
+++ seq 20
++ for _ in $(seq 20)
++ sh_ test -e /run/user/1000/shadow-wayland
++ systemd-run -q -M shadowpi --pipe --wait test -e /run/user/1000/shadow-wayland
++ sleep 2
++ for _ in $(seq 20)
++ sh_ test -e /run/user/1000/shadow-wayland
++ systemd-run -q -M shadowpi --pipe --wait test -e /run/user/1000/shadow-wayland
++ sleep 2
++ for _ in $(seq 20)
++ sh_ test -e /run/user/1000/shadow-wayland
++ systemd-run -q -M shadowpi --pipe --wait test -e /run/user/1000/shadow-wayland
++ sleep 2
++ for _ in $(seq 20)
++ sh_ test -e /run/user/1000/shadow-wayland
++ systemd-run -q -M shadowpi --pipe --wait test -e /run/user/1000/shadow-wayland
++ break
++ sleep 10
++ '[' -n 1 ']'
++ python3 - /tmp/tmp.FvP5IpIyeY/m/var/lib/shadow/config.json check
+(200, b'{"id": "7c62f1be7c2842fc8069e18a5fc116ca", "name": "Shadow Pi NAS", "ver": 4, "dl": 1, "yt": 1, "torrent": 1, "platform": "linux", "ro": false, "roots": [{"p": "/home/shadow/Storage", "l": "Internal storage", "t": 154894188544, "f": 108181528576}], "addrs": ["10.1.0.187:8443", "20.236.34.166:8443"]}')
+(200, b'{"active": true, "input": true, "w": 1280, "h": 720, "platform": "linux"}')
+picture after 0 tries 78639
++ sh_ systemctl --no-pager --failed
++ systemd-run -q -M shadowpi --pipe --wait systemctl --no-pager --failed
++ sh_ journalctl --no-pager -b -u shadow -u shadow-ui -u shadow-boot
++ systemd-run -q -M shadowpi --pipe --wait journalctl --no-pager -b -u shadow -u shadow-ui -u shadow-boot
++ sh_ bash -c 'journalctl --no-pager -b -o short-monotonic | tail -400; ps aux'
++ systemd-run -q -M shadowpi --pipe --wait bash -c 'journalctl --no-pager -b -o short-monotonic | tail -400; ps aux'
++ sh_ bash -c 'python3 --version; python3 -c "import libtorrent, evdev, PIL; print(libtorrent.version, PIL.__version__)"; chromium --version; mpv --version | head -1; cage -v; node --version; python3 /usr/local/share/shadow/yt-dlp --version; dpkg -l linux-image-rpi-v8 | tail -1; visudo -c; sudo -u shadow sudo -n /usr/local/sbin/shadow-ctl tidy && echo ctl-ok; ss -ltnp'
++ for u in ssh.service ssh.socket smbd.service
++ sh_ systemctl is-enabled ssh.service
++ systemd-run -q -M shadowpi --pipe --wait systemctl is-enabled ssh.service
+disabled
++ sh_ systemctl is-active ssh.service
++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active ssh.service
+inactive
++ for u in ssh.service ssh.socket smbd.service
++ sh_ systemctl is-enabled ssh.socket
++ systemd-run -q -M shadowpi --pipe --wait systemctl is-enabled ssh.socket
+disabled
++ sh_ systemctl is-active ssh.socket
++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active ssh.socket
+inactive
++ for u in ssh.service ssh.socket smbd.service
++ sh_ systemctl is-enabled smbd.service
++ systemd-run -q -M shadowpi --pipe --wait systemctl is-enabled smbd.service
+disabled
++ sh_ systemctl is-active smbd.service
++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active smbd.service
+inactive
++ sh_ /usr/local/sbin/shadow-ctl smb on
++ systemd-run -q -M shadowpi --pipe --wait /usr/local/sbin/shadow-ctl smb on
+w95kyyduzf73
++ sh_ systemctl is-active smbd
++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active smbd
+active
++ sh_ /usr/local/sbin/shadow-ctl smb off
++ systemd-run -q -M shadowpi --pipe --wait /usr/local/sbin/shadow-ctl smb off
++ sh_ /usr/local/sbin/shadow-ctl mount sda1
++ systemd-run -q -M shadowpi --pipe --wait /usr/local/sbin/shadow-ctl mount sda1
+lsblk: /dev/sda: not a block device
++ true
++ curl -sfIL -o /dev/null https://github.com/shadowakira88-lgtm/shadow-raspbery-os/releases/latest/download/shadow-explorer.tar.gz
+++ ver
+++ curl -sf http://127.0.0.1:8080/ui/state
+++ python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])'
++ was=13
++ new=13
++ sh_ sudo -u shadow sudo -n /usr/local/sbin/shadow-ctl update
++ systemd-run -q -M shadowpi --pipe --wait sudo -u shadow sudo -n /usr/local/sbin/shadow-ctl update
+++ seq 40
++ for _ in $(seq 40)
++ sleep 2
+++ ver
+++ curl -sf http://127.0.0.1:8080/ui/state
+++ python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])'
++ new=13
++ '[' 13 '!=' 13 ']'
++ for _ in $(seq 40)
++ sleep 2
+++ ver
+++ curl -sf http://127.0.0.1:8080/ui/state
+++ python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])'
++ new=13
++ '[' 13 '!=' 13 ']'
++ for _ in $(seq 40)
++ sleep 2
+++ ver
+++ curl -sf http://127.0.0.1:8080/ui/state
+++ python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])'
++ new=13
++ '[' 13 '!=' 13 ']'
++ for _ in $(seq 40)
++ sleep 2
+++ ver
+++ curl -sf http://127.0.0.1:8080/ui/state
+++ python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])'
++ new=12
++ '[' 12 '!=' 13 ']'
++ break
++ echo 'update test: 13 to 12'
+update test: 13 to 12
++ '[' 12 '!=' 13 ']'
++ t=33
++ back=
+++ seq 20
++ for _ in $(seq 20)
++ sleep 1
+++ sh_ systemctl is-active shadow shadow-ui
+++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active shadow shadow-ui
+++ xargs
++ '[' 'active deactivating' = 'active active' ']'
++ for _ in $(seq 20)
++ sleep 1
+++ sh_ systemctl is-active shadow shadow-ui
+++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active shadow shadow-ui
+++ xargs
++ '[' 'active deactivating' = 'active active' ']'
++ for _ in $(seq 20)
++ sleep 1
+++ sh_ systemctl is-active shadow shadow-ui
+++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active shadow shadow-ui
+++ xargs
++ '[' 'active deactivating' = 'active active' ']'
++ for _ in $(seq 20)
++ sleep 1
+++ sh_ systemctl is-active shadow shadow-ui
+++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active shadow shadow-ui
+++ xargs
++ '[' 'active deactivating' = 'active active' ']'
++ for _ in $(seq 20)
++ sleep 1
+++ sh_ systemctl is-active shadow shadow-ui
+++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active shadow shadow-ui
+++ xargs
++ '[' 'active deactivating' = 'active active' ']'
++ for _ in $(seq 20)
++ sleep 1
+++ sh_ systemctl is-active shadow shadow-ui
+++ systemd-run -q -M shadowpi --pipe --wait systemctl is-active shadow shadow-ui
+++ xargs
++ '[' 'active active' = 'active active' ']'
++ back=1
++ break
++ echo 'screen back after 6 s'
+screen back after 6 s
++ '[' -n 1 ']'
++ cat check/versions.txt check/failed.txt
++ systemd-run -q -M shadowpi --pipe --wait bash -c 'python3 --version; python3 -c "import libtorrent, evdev, PIL; print(libtorrent.version, PIL.__version__)"; chromium --version; mpv --version | head -1; cage -v; node --version; python3 /usr/local/share/shadow/yt-dlp --version; dpkg -l linux-image-rpi-v8 | tail -1; visudo -c; sudo -u shadow sudo -n /usr/local/sbin/shadow-ctl tidy && echo ctl-ok; ss -ltnp'
+Python 3.13.5
+2.0.11.0 11.1.0
+Chromium 156.0.8078.159 built on Debian GNU/Linux 13 (trixie)
+mpv v0.40.0 Copyright © 2000-2025 mpv/MPlayer/mplayer2 projects
+Cage version 0.3.1
+v20.19.2
+2026.12.12
+ii  linux-image-rpi-v8 1:6.18.65-1+rpt1 arm64        Linux for Raspberry Pi v8 (meta-package)
+/etc/sudoers: parsed OK
+/etc/sudoers.d/010_at-export: parsed OK
+/etc/sudoers.d/010_dpkg-threads: parsed OK
+/etc/sudoers.d/010_global-tty: parsed OK
+/etc/sudoers.d/010_proxy: parsed OK
+/etc/sudoers.d/README: parsed OK
+/etc/sudoers.d/shadow: parsed OK
+ctl-ok
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      64           0.0.0.0:8443      0.0.0.0:*    users:(("python3",pid=518,fd=3))
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*                                    
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*                                    
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=518,fd=7))
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*                                    
+LISTEN 0      4096            [::]:22           [::]:*                                    
+  UNIT                            LOAD   ACTIVE SUB    JOB   DESCRIPTION
+● nftables.service                loaded failed failed       nftables
+● rpi-eeprom-update.service       loaded failed failed       Check for Raspberry Pi EEPROM updates
+● rpi-setup-loop@var-swap.service loaded failed failed start rpi-setup-loop - set up file on loop device
+● run-u16.service                 loaded failed failed       test -e /run/user/1000/shadow-wayland
+● run-u17.service                 loaded failed failed       test -e /run/user/1000/shadow-wayland
+● run-u18.service                 loaded failed failed       test -e /run/user/1000/shadow-wayland
+● systemd-growfs-root.service     loaded failed failed       Grow Root File System
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+        JOB    → Pending job for the unit.
+
+7 loaded units listed.
++ tail -40 check/journal.txt
+Dec 31 10:07:10 shadow-pi systemd[1]: Starting shadow-boot.service - Shadow Pi first steps (card size, Wi-Fi from the card)...
+Dec 31 10:07:10 shadow-pi systemd[1]: Finished shadow-boot.service - Shadow Pi first steps (card size, Wi-Fi from the card).
+Dec 31 10:07:10 shadow-pi systemd[1]: Started shadow.service - Shadow Explorer.
+Dec 31 10:07:10 shadow-pi systemd[1]: Started shadow-ui.service - Shadow Explorer screen.
+Dec 31 10:07:10 shadow-pi (kiosk)[519]: pam_unix(login:session): session opened for user shadow(uid=1000) by shadow(uid=0)
+Dec 31 10:07:10 shadow-pi python3[518]: Shadow Explorer 1.0.13 is ready on port 8443
+Dec 31 10:07:10 shadow-pi sudo[582]:   shadow : PWD=/opt/shadow/releases/13 ; USER=root ; COMMAND=/usr/local/sbin/shadow-ctl bootinfo
+Dec 31 10:07:10 shadow-pi sudo[582]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 31 10:07:10 shadow-pi sudo[582]: pam_unix(sudo:session): session closed for user root
++ machinectl poweroff shadowpi
++ sleep 6
++ machinectl terminate shadowpi
+Could not terminate machine: No machine 'shadowpi' known
++ true
++ sleep 2
++ umount -R /tmp/tmp.FvP5IpIyeY/m /tmp/tmp.FvP5IpIyeY/base
++ losetup -d /dev/loop0
++ '[' -n 1 ']'
++ '[' -s check/screen.jpg ']'

@@ -1,0 +1,444 @@
+[  219.965810] shadow-pi avahi-daemon[349]: Joining mDNS multicast group on interface eth0.IPv4 with address 10.1.0.187.
+[  219.965815] shadow-pi avahi-daemon[349]: New relevant interface eth0.IPv4 for mDNS.
+[  219.965818] shadow-pi avahi-daemon[349]: Joining mDNS multicast group on interface lo.IPv6 with address ::1.
+[  219.965821] shadow-pi avahi-daemon[349]: New relevant interface lo.IPv6 for mDNS.
+[  219.965822] shadow-pi avahi-daemon[349]: Joining mDNS multicast group on interface lo.IPv4 with address 127.0.0.1.
+[  219.965826] shadow-pi avahi-daemon[349]: New relevant interface lo.IPv4 for mDNS.
+[  219.965828] shadow-pi avahi-daemon[349]: Network interface enumeration completed.
+[  219.965832] shadow-pi avahi-daemon[349]: Registering new address record for 172.17.0.1 on docker0.IPv4.
+[  219.965850] shadow-pi avahi-daemon[349]: Registering new address record for fe80::7eed:8dff:fe79:e5bd on eth0.*.
+[  219.965859] shadow-pi avahi-daemon[349]: Registering new address record for 10.1.0.187 on eth0.IPv4.
+[  219.965865] shadow-pi avahi-daemon[349]: Registering new address record for ::1 on lo.*.
+[  219.965870] shadow-pi avahi-daemon[349]: Registering new address record for 127.0.0.1 on lo.IPv4.
+[  219.967083] shadow-pi systemd[1]: Started avahi-daemon.service - Avahi mDNS/DNS-SD Stack.
+[  219.971519] shadow-pi rpi-eeprom-update[352]: /usr/bin/rpi-eeprom-update: 644: arithmetic expression: expecting ')': "(0x >> 23) & 1"
+[  219.971948] shadow-pi systemd[1]: rpi-eeprom-update.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  219.972037] shadow-pi systemd[1]: rpi-eeprom-update.service: Failed with result 'exit-code'.
+[  219.972205] shadow-pi systemd[1]: Failed to start rpi-eeprom-update.service - Check for Raspberry Pi EEPROM updates.
+[  219.976819] shadow-pi wpa_supplicant[359]: Successfully initialized wpa_supplicant
+[  219.976826] shadow-pi systemd[1]: Started wpa_supplicant.service - WPA supplicant.
+[  219.986937] shadow-pi sshswitch[367]: WARNING: Firmware partition not found, searching for config.txt..
+[  219.987708] shadow-pi systemd[1]: sshswitch.service: Deactivated successfully.
+[  219.987838] shadow-pi systemd[1]: Finished sshswitch.service - Turn on SSH if /boot/ssh or /boot/firmware/ssh is present.
+[  219.997222] shadow-pi NetworkManager[358]: <info>  [1798711630.3688] NetworkManager (version 1.52.1) is starting... (boot:84a79c28-5878-495f-8f77-6e0aaa4819be)
+[  219.997233] shadow-pi NetworkManager[358]: <info>  [1798711630.3688] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/{no-mac-addr-change.conf,rpi-no-scan-rand-mac-address.conf}, /run/NetworkManager/conf.d/10-globally-managed-devices.conf
+[  219.998983] shadow-pi NetworkManager[358]: <info>  [1798711630.3706] manager[0xab1b40dae4b0]: monitoring kernel firmware directory '/lib/firmware'.
+[  219.999008] shadow-pi NetworkManager[358]: <info>  [1798711630.3706] monitoring ifupdown state file '/run/network/ifstate'.
+[  219.999325] shadow-pi dbus-daemon[351]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.3' (uid=0 pid=358 comm="/usr/sbin/NetworkManager --no-daemon" label="unconfined")
+[  220.000277] shadow-pi systemd[1]: Starting rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile...
+[  220.001020] shadow-pi systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+[  220.009257] shadow-pi (ostnamed)[388]: systemd-hostnamed.service: PrivateNetwork=yes is configured, but the kernel does not support or we lack privileges for network namespace, proceeding without.
+[  220.040710] shadow-pi systemd-logind[355]: New seat seat0.
+[  220.040859] shadow-pi systemd[1]: Started systemd-logind.service - User Login Management.
+[  220.100893] shadow-pi systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+[  220.101056] shadow-pi dbus-daemon[351]: [system] Successfully activated service 'org.freedesktop.hostname1'
+[  220.101923] shadow-pi NetworkManager[358]: <info>  [1798711630.4735] hostname: hostname: using hostnamed
+[  220.101934] shadow-pi NetworkManager[358]: <info>  [1798711630.4735] hostname: static hostname changed from (none) to "shadow-pi"
+[  220.102186] shadow-pi NetworkManager[358]: <info>  [1798711630.4738] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+[  220.103447] shadow-pi NetworkManager[358]: <info>  [1798711630.4750] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+[  220.104030] shadow-pi NetworkManager[358]: <info>  [1798711630.4756] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+[  220.104333] shadow-pi NetworkManager[358]: <info>  [1798711630.4759] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+[  220.105277] shadow-pi NetworkManager[358]: <info>  [1798711630.4769] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+[  220.105534] shadow-pi NetworkManager[358]: <info>  [1798711630.4771] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+[  220.105661] shadow-pi NetworkManager[358]: <info>  [1798711630.4772] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+[  220.105690] shadow-pi NetworkManager[358]: <info>  [1798711630.4773] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+[  220.105798] shadow-pi dbus-daemon[351]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=358 comm="/usr/sbin/NetworkManager --no-daemon" label="unconfined")
+[  220.105704] shadow-pi NetworkManager[358]: <info>  [1798711630.4773] manager: Networking is enabled by state file
+[  220.106008] shadow-pi NetworkManager[358]: <info>  [1798711630.4776] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+[  220.106023] shadow-pi NetworkManager[358]: <info>  [1798711630.4776] settings: Loaded settings plugin: keyfile (internal)
+[  220.106030] shadow-pi NetworkManager[358]: <info>  [1798711630.4776] ifupdown: management mode: unmanaged
+[  220.106088] shadow-pi NetworkManager[358]: <info>  [1798711630.4777] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+[  220.107250] shadow-pi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+[  220.116347] shadow-pi rpi-resize-swap-file[409]: mkswap: /var/swap: warning: wiping old swap signature.
+[  220.117547] shadow-pi rpi-resize-swap-file[409]: Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[  220.117547] shadow-pi rpi-resize-swap-file[409]: LABEL=origin:rpi-swap, UUID=00000000-0000-0000-0000-000000000000
+[  220.118648] shadow-pi systemd[1]: rpi-resize-swap-file.service: Deactivated successfully.
+[  220.118779] shadow-pi systemd[1]: Finished rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile.
+[  220.119772] shadow-pi systemd[1]: Starting rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device...
+[  220.119989] shadow-pi dbus-daemon[351]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+[  220.120170] shadow-pi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+[  220.123218] shadow-pi losetup[415]: losetup: /var/swap: failed to set up loop device: No such file or directory
+[  220.123218] shadow-pi losetup[415]: losetup: device node /dev/loop1 (7:1) is lost. You may use mknod(1) to recover it.
+[  220.123620] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Main process exited, code=exited, status=1/FAILURE
+[  220.123692] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Failed with result 'exit-code'.
+[  220.123819] shadow-pi systemd[1]: Failed to start rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device.
+[  220.123886] shadow-pi systemd[1]: Dependency failed for systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[  220.123902] shadow-pi systemd[1]: Dependency failed for dev-zram0.swap - rpi-swap managed swap device (zram+file).
+[  220.123915] shadow-pi systemd[1]: dev-zram0.swap: Job dev-zram0.swap/start failed with result 'dependency'.
+[  220.123919] shadow-pi systemd[1]: systemd-zram-setup@zram0.service: Job systemd-zram-setup@zram0.service/start failed with result 'dependency'.
+[  220.197078] shadow-pi generate[417]: Permissions for /lib/netplan/00-network-manager-all.yaml are too open. Netplan configuration should NOT be accessible by others.
+[  220.204448] shadow-pi udevadm[419]: Failed to send reload request: No such file or directory
+[  220.207931] shadow-pi systemd[1]: Reload requested from client PID 420 ('systemctl') (unit NetworkManager.service)...
+[  220.207960] shadow-pi systemd[1]: Reloading...
+[  220.389835] shadow-pi systemd[1]: etc-machine\x2did.mount: Deactivated successfully.
+[  220.389965] shadow-pi systemd[1]: Reloading finished in 181 ms.
+[  220.413762] shadow-pi NetworkManager[358]: <info>  [1798711630.7853] dhcp: init: Using DHCP client 'internal'
+[  220.413862] shadow-pi NetworkManager[358]: <info>  [1798711630.7854] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+[  220.414661] shadow-pi NetworkManager[358]: <info>  [1798711630.7862] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[  220.414849] shadow-pi NetworkManager[358]: <info>  [1798711630.7864] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[  220.415112] shadow-pi NetworkManager[358]: <info>  [1798711630.7867] device (lo): Activation: starting connection 'lo' (4b14412d-a7e4-4d0a-adbc-b1ac139637f2)
+[  220.415370] shadow-pi NetworkManager[358]: <info>  [1798711630.7869] manager: (docker0): new Bridge device (/org/freedesktop/NetworkManager/Devices/2)
+[  220.416114] shadow-pi NetworkManager[358]: <info>  [1798711630.7877] device (docker0): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[  220.416351] shadow-pi NetworkManager[358]: <info>  [1798711630.7879] device (docker0): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[  220.416579] shadow-pi NetworkManager[358]: <info>  [1798711630.7882] device (docker0): Activation: starting connection 'docker0' (e7f3f9de-1f58-4345-81fa-e4056d83d250)
+[  220.416800] shadow-pi NetworkManager[358]: <info>  [1798711630.7884] device (eth0): carrier: link connected
+[  220.417010] shadow-pi NetworkManager[358]: <info>  [1798711630.7886] manager: (eth0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/3)
+[  220.417454] shadow-pi NetworkManager[358]: <info>  [1798711630.7890] settings: (eth0): created default wired connection 'Wired connection 1'
+[  220.417766] shadow-pi NetworkManager[358]: <info>  [1798711630.7893] device (eth0): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[  220.417943] shadow-pi NetworkManager[358]: <info>  [1798711630.7895] device (eth0): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[  220.418170] shadow-pi NetworkManager[358]: <info>  [1798711630.7897] device (eth0): Activation: starting connection 'eth0' (fc4931e5-bfa5-4bf6-bcf4-2f3e5c3fecb2)
+[  220.418361] shadow-pi NetworkManager[358]: <info>  [1798711630.7899] device (ens1): carrier: link connected
+[  220.418458] shadow-pi NetworkManager[358]: <info>  [1798711630.7900] manager: (ens1): new Ethernet device (/org/freedesktop/NetworkManager/Devices/4)
+[  220.418877] shadow-pi NetworkManager[358]: <info>  [1798711630.7905] settings: (ens1): created default wired connection 'Wired connection 2'
+[  220.418900] shadow-pi NetworkManager[358]: <info>  [1798711630.7905] device (ens1): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[  220.419044] shadow-pi NetworkManager[358]: <warn>  [1798711630.7906] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.419050] shadow-pi NetworkManager[358]: <warn>  [1798711630.7906] device (ens1): ip6: addrgenmode6: failed to set none: (NME_UNSPEC)
+[  220.419066] shadow-pi NetworkManager[358]: <error> [1798711630.7906] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_valid_lft': (30) Read-only file system
+[  220.419077] shadow-pi NetworkManager[358]: <error> [1798711630.7907] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_prefered_lft': (30) Read-only file system
+[  220.419086] shadow-pi NetworkManager[358]: <error> [1798711630.7907] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.419091] shadow-pi NetworkManager[358]: <error> [1798711630.7907] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.419095] shadow-pi NetworkManager[358]: <error> [1798711630.7907] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.419100] shadow-pi NetworkManager[358]: <error> [1798711630.7907] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/accept_ra': (30) Read-only file system
+[  220.419105] shadow-pi NetworkManager[358]: <error> [1798711630.7907] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/use_tempaddr': (30) Read-only file system
+[  220.419129] shadow-pi NetworkManager[358]: <warn>  [1798711630.7907] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.419138] shadow-pi NetworkManager[358]: <error> [1798711630.7907] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.419143] shadow-pi NetworkManager[358]: <error> [1798711630.7907] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/use_tempaddr': (30) Read-only file system
+[  220.419433] shadow-pi NetworkManager[358]: <info>  [1798711630.7910] failed to open /run/network/ifstate
+[  220.419474] shadow-pi NetworkManager[358]: <warn>  [1798711630.7911] platform-linux: do-change-link[1]: failure 1 (Operation not permitted)
+[  220.419641] shadow-pi systemd[1]: Started NetworkManager.service - Network Manager.
+[  220.419660] shadow-pi NetworkManager[358]: <info>  [1798711630.7912] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+[  220.419823] shadow-pi systemd[1]: Reached target network.target - Network.
+[  220.420444] shadow-pi NetworkManager[358]: <info>  [1798711630.7920] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[  220.420533] shadow-pi NetworkManager[358]: <info>  [1798711630.7921] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+[  220.420611] shadow-pi NetworkManager[358]: <info>  [1798711630.7922] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[  220.420664] shadow-pi NetworkManager[358]: <info>  [1798711630.7922] device (docker0): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[  220.420745] shadow-pi NetworkManager[358]: <info>  [1798711630.7923] device (docker0): state change: prepare -> config (reason 'none', managed-type: 'external')
+[  220.420802] shadow-pi NetworkManager[358]: <info>  [1798711630.7924] device (docker0): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[  220.420833] shadow-pi systemd[1]: Started rpi-usb-gadget-ics.service - USB gadget ICS auto-switcher (client <-> shared).
+[  220.420861] shadow-pi NetworkManager[358]: <info>  [1798711630.7924] device (eth0): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[  220.420917] shadow-pi systemd[1]: rsync.service - fast remote file copy program daemon skipped, unmet condition check ConditionPathExists=/etc/rsyncd.conf
+[  220.420939] shadow-pi NetworkManager[358]: <info>  [1798711630.7925] device (eth0): state change: prepare -> config (reason 'none', managed-type: 'external')
+[  220.420997] shadow-pi NetworkManager[358]: <info>  [1798711630.7926] device (eth0): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[  220.421368] shadow-pi NetworkManager[358]: <info>  [1798711630.7929] modem-manager: oFono is not available
+[  220.421438] shadow-pi NetworkManager[358]: <info>  [1798711630.7930] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[  220.421685] shadow-pi NetworkManager[358]: <info>  [1798711630.7933] device (docker0): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[  220.421958] shadow-pi NetworkManager[358]: <info>  [1798711630.7935] device (eth0): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[  220.422237] shadow-pi NetworkManager[358]: <info>  [1798711630.7938] device (ens1): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+[  220.422355] shadow-pi NetworkManager[358]: <warn>  [1798711630.7939] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.422362] shadow-pi NetworkManager[358]: <warn>  [1798711630.7939] device (ens1): ip6: addrgenmode6: failed to set none: (NME_UNSPEC)
+[  220.422380] shadow-pi NetworkManager[358]: <error> [1798711630.7940] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_valid_lft': (30) Read-only file system
+[  220.422391] shadow-pi NetworkManager[358]: <error> [1798711630.7940] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_prefered_lft': (30) Read-only file system
+[  220.422401] shadow-pi NetworkManager[358]: <error> [1798711630.7940] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.422406] shadow-pi NetworkManager[358]: <error> [1798711630.7940] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.422411] shadow-pi NetworkManager[358]: <error> [1798711630.7940] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.422415] shadow-pi NetworkManager[358]: <error> [1798711630.7940] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/accept_ra': (30) Read-only file system
+[  220.422420] shadow-pi NetworkManager[358]: <error> [1798711630.7940] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/use_tempaddr': (30) Read-only file system
+[  220.422508] shadow-pi NetworkManager[358]: <info>  [1798711630.7941] policy: auto-activating connection 'Wired connection 2' (82019210-1178-3897-89a2-bc03971037c0)
+[  220.422665] shadow-pi NetworkManager[358]: <info>  [1798711630.7942] device (ens1): Activation: starting connection 'Wired connection 2' (82019210-1178-3897-89a2-bc03971037c0)
+[  220.422705] shadow-pi NetworkManager[358]: <info>  [1798711630.7943] device (ens1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[  220.422796] shadow-pi NetworkManager[358]: <info>  [1798711630.7944] manager: NetworkManager state is now CONNECTING
+[  220.422852] shadow-pi NetworkManager[358]: <info>  [1798711630.7944] device (ens1): state change: prepare -> config (reason 'none', managed-type: 'full')
+[  220.422955] shadow-pi NetworkManager[358]: <warn>  [1798711630.7945] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.422958] shadow-pi NetworkManager[358]: <info>  [1798711630.7945] device (ens1): state change: config -> failed (reason 'config-failed', managed-type: 'full')
+[  220.423154] shadow-pi NetworkManager[358]: <info>  [1798711630.7947] manager: NetworkManager state is now DISCONNECTED
+[  220.423238] shadow-pi NetworkManager[358]: <warn>  [1798711630.7948] device (ens1): Activation: failed for connection 'Wired connection 2'
+[  220.423344] shadow-pi NetworkManager[358]: <info>  [1798711630.7949] device (ens1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+[  220.423394] shadow-pi NetworkManager[358]: <warn>  [1798711630.7950] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.423418] shadow-pi NetworkManager[358]: <warn>  [1798711630.7950] device (ens1): ip6: addrgenmode6: failed to set none: (NME_UNSPEC)
+[  220.423436] shadow-pi NetworkManager[358]: <error> [1798711630.7950] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_valid_lft': (30) Read-only file system
+[  220.423446] shadow-pi NetworkManager[358]: <error> [1798711630.7950] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_prefered_lft': (30) Read-only file system
+[  220.423456] shadow-pi NetworkManager[358]: <error> [1798711630.7950] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.423461] shadow-pi NetworkManager[358]: <error> [1798711630.7950] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.423470] shadow-pi NetworkManager[358]: <error> [1798711630.7950] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.423474] shadow-pi NetworkManager[358]: <error> [1798711630.7951] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/use_tempaddr': (30) Read-only file system
+[  220.423642] shadow-pi NetworkManager[358]: <info>  [1798711630.7952] policy: auto-activating connection 'Wired connection 2' (82019210-1178-3897-89a2-bc03971037c0)
+[  220.423782] shadow-pi NetworkManager[358]: <info>  [1798711630.7954] device (ens1): Activation: starting connection 'Wired connection 2' (82019210-1178-3897-89a2-bc03971037c0)
+[  220.423820] shadow-pi NetworkManager[358]: <info>  [1798711630.7954] device (ens1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[  220.423841] shadow-pi systemd[1]: Starting shadow-boot.service - Shadow Pi first steps (card size, Wi-Fi from the card)...
+[  220.423902] shadow-pi NetworkManager[358]: <info>  [1798711630.7955] manager: NetworkManager state is now CONNECTING
+[  220.423962] shadow-pi NetworkManager[358]: <info>  [1798711630.7955] device (ens1): state change: prepare -> config (reason 'none', managed-type: 'full')
+[  220.424057] shadow-pi NetworkManager[358]: <warn>  [1798711630.7956] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.424068] shadow-pi NetworkManager[358]: <info>  [1798711630.7956] device (ens1): state change: config -> failed (reason 'config-failed', managed-type: 'full')
+[  220.424143] shadow-pi NetworkManager[358]: <info>  [1798711630.7957] manager: NetworkManager state is now DISCONNECTED
+[  220.424206] shadow-pi NetworkManager[358]: <warn>  [1798711630.7958] device (ens1): Activation: failed for connection 'Wired connection 2'
+[  220.424282] shadow-pi NetworkManager[358]: <info>  [1798711630.7959] device (ens1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+[  220.424315] shadow-pi NetworkManager[358]: <warn>  [1798711630.7959] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.424324] shadow-pi NetworkManager[358]: <warn>  [1798711630.7959] device (ens1): ip6: addrgenmode6: failed to set none: (NME_UNSPEC)
+[  220.424337] shadow-pi NetworkManager[358]: <error> [1798711630.7959] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_valid_lft': (30) Read-only file system
+[  220.424347] shadow-pi NetworkManager[358]: <error> [1798711630.7959] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_prefered_lft': (30) Read-only file system
+[  220.424357] shadow-pi NetworkManager[358]: <error> [1798711630.7959] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.424361] shadow-pi NetworkManager[358]: <error> [1798711630.7959] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.424368] shadow-pi NetworkManager[358]: <error> [1798711630.7959] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.424373] shadow-pi NetworkManager[358]: <error> [1798711630.7960] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/use_tempaddr': (30) Read-only file system
+[  220.424476] shadow-pi NetworkManager[358]: <info>  [1798711630.7961] policy: auto-activating connection 'Wired connection 2' (82019210-1178-3897-89a2-bc03971037c0)
+[  220.424604] shadow-pi NetworkManager[358]: <info>  [1798711630.7962] device (ens1): Activation: starting connection 'Wired connection 2' (82019210-1178-3897-89a2-bc03971037c0)
+[  220.424625] shadow-pi NetworkManager[358]: <info>  [1798711630.7962] device (ens1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[  220.424679] shadow-pi NetworkManager[358]: <info>  [1798711630.7963] manager: NetworkManager state is now CONNECTING
+[  220.424713] shadow-pi NetworkManager[358]: <info>  [1798711630.7963] device (ens1): state change: prepare -> config (reason 'none', managed-type: 'full')
+[  220.424788] shadow-pi NetworkManager[358]: <warn>  [1798711630.7964] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.424831] shadow-pi NetworkManager[358]: <info>  [1798711630.7964] device (ens1): state change: config -> failed (reason 'config-failed', managed-type: 'full')
+[  220.424910] shadow-pi NetworkManager[358]: <info>  [1798711630.7965] manager: NetworkManager state is now DISCONNECTED
+[  220.424971] shadow-pi NetworkManager[358]: <warn>  [1798711630.7965] device (ens1): Activation: failed for connection 'Wired connection 2'
+[  220.425100] shadow-pi NetworkManager[358]: <info>  [1798711630.7967] device (ens1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+[  220.425157] shadow-pi NetworkManager[358]: <warn>  [1798711630.7967] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.425164] shadow-pi NetworkManager[358]: <warn>  [1798711630.7967] device (ens1): ip6: addrgenmode6: failed to set none: (NME_UNSPEC)
+[  220.425176] shadow-pi NetworkManager[358]: <error> [1798711630.7968] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_valid_lft': (30) Read-only file system
+[  220.425186] shadow-pi NetworkManager[358]: <error> [1798711630.7968] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_prefered_lft': (30) Read-only file system
+[  220.425196] shadow-pi NetworkManager[358]: <error> [1798711630.7968] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.425200] shadow-pi NetworkManager[358]: <error> [1798711630.7968] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.425207] shadow-pi NetworkManager[358]: <error> [1798711630.7968] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.425212] shadow-pi NetworkManager[358]: <error> [1798711630.7968] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/use_tempaddr': (30) Read-only file system
+[  220.425421] shadow-pi NetworkManager[358]: <info>  [1798711630.7970] policy: auto-activating connection 'Wired connection 2' (82019210-1178-3897-89a2-bc03971037c0)
+[  220.425488] shadow-pi NetworkManager[358]: <info>  [1798711630.7971] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[  220.425533] shadow-pi NetworkManager[358]: <info>  [1798711630.7971] device (docker0): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[  220.425579] shadow-pi NetworkManager[358]: <info>  [1798711630.7972] device (eth0): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[  220.425701] shadow-pi NetworkManager[358]: <info>  [1798711630.7973] device (ens1): Activation: starting connection 'Wired connection 2' (82019210-1178-3897-89a2-bc03971037c0)
+[  220.425706] shadow-pi NetworkManager[358]: <info>  [1798711630.7973] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[  220.425872] shadow-pi NetworkManager[358]: <info>  [1798711630.7974] device (lo): Activation: successful, device activated.
+[  220.426098] shadow-pi NetworkManager[358]: <info>  [1798711630.7977] device (docker0): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[  220.426204] shadow-pi NetworkManager[358]: <info>  [1798711630.7978] manager: NetworkManager state is now CONNECTED_LOCAL
+[  220.426290] shadow-pi NetworkManager[358]: <info>  [1798711630.7979] device (docker0): Activation: successful, device activated.
+[  220.426543] shadow-pi NetworkManager[358]: <info>  [1798711630.7981] device (eth0): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[  220.426702] shadow-pi NetworkManager[358]: <info>  [1798711630.7983] device (eth0): Activation: successful, device activated.
+[  220.426987] shadow-pi NetworkManager[358]: <info>  [1798711630.7986] device (ens1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[  220.427153] shadow-pi NetworkManager[358]: <info>  [1798711630.7987] manager: NetworkManager state is now CONNECTING
+[  220.427194] shadow-pi NetworkManager[358]: <info>  [1798711630.7988] device (ens1): state change: prepare -> config (reason 'none', managed-type: 'full')
+[  220.427268] shadow-pi NetworkManager[358]: <warn>  [1798711630.7988] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.427271] shadow-pi NetworkManager[358]: <info>  [1798711630.7988] device (ens1): state change: config -> failed (reason 'config-failed', managed-type: 'full')
+[  220.427322] shadow-pi NetworkManager[358]: <info>  [1798711630.7989] manager: NetworkManager state is now CONNECTED_LOCAL
+[  220.427363] shadow-pi NetworkManager[358]: <warn>  [1798711630.7989] device (ens1): Activation: failed for connection 'Wired connection 2'
+[  220.427404] shadow-pi NetworkManager[358]: <info>  [1798711630.7990] device (ens1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+[  220.427429] shadow-pi NetworkManager[358]: <warn>  [1798711630.7990] platform-linux: do-change-link[3]: failure 1 (Operation not permitted)
+[  220.427432] shadow-pi NetworkManager[358]: <warn>  [1798711630.7990] device (ens1): ip6: addrgenmode6: failed to set none: (NME_UNSPEC)
+[  220.427446] shadow-pi NetworkManager[358]: <error> [1798711630.7990] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_valid_lft': (30) Read-only file system
+[  220.427456] shadow-pi NetworkManager[358]: <error> [1798711630.7990] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/temp_prefered_lft': (30) Read-only file system
+[  220.427465] shadow-pi NetworkManager[358]: <error> [1798711630.7990] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.427470] shadow-pi NetworkManager[358]: <error> [1798711630.7990] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.427477] shadow-pi NetworkManager[358]: <error> [1798711630.7991] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/disable_ipv6': (30) Read-only file system
+[  220.427482] shadow-pi NetworkManager[358]: <error> [1798711630.7991] platform-linux: sysctl: failed to open '/proc/sys/net/ipv6/conf/ens1/use_tempaddr': (30) Read-only file system
+[  220.427696] shadow-pi NetworkManager[358]: <info>  [1798711630.7993] manager: startup complete
+[  220.428191] shadow-pi systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[  220.428794] shadow-pi systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+[  220.436412] shadow-pi ics-watch[504]: [ics-watch | 2026-12-31 10:07:10] Starting ICS watcher (debug=0) on usb0
+[  220.436435] shadow-pi systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[  220.437542] shadow-pi systemd[1]: Started console-getty.service - Console Getty.
+[  220.437789] shadow-pi systemd[1]: Reached target getty.target - Login Prompts.
+[  220.474130] shadow-pi systemd[1]: Finished shadow-boot.service - Shadow Pi first steps (card size, Wi-Fi from the card).
+[  220.475085] shadow-pi systemd[1]: Started shadow.service - Shadow Explorer.
+[  220.475669] shadow-pi systemd[1]: Started shadow-ui.service - Shadow Explorer screen.
+[  220.475732] shadow-pi systemd[1]: Reached target multi-user.target - Multi-User System.
+[  220.475837] shadow-pi systemd[1]: Startup finished in 1.141s.
+[  220.487466] shadow-pi (kiosk)[519]: pam_unix(login:session): session opened for user shadow(uid=1000) by shadow(uid=0)
+[  220.492192] shadow-pi systemd[1]: Created slice user-1000.slice - User Slice of UID 1000.
+[  220.492860] shadow-pi systemd[1]: Starting rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile...
+[  220.493304] shadow-pi systemd[1]: Starting user-runtime-dir@1000.service - User Runtime Directory /run/user/1000...
+[  220.500091] shadow-pi systemd[1]: Finished user-runtime-dir@1000.service - User Runtime Directory /run/user/1000.
+[  220.503181] shadow-pi systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+[  220.506487] shadow-pi (systemd)[527]: pam_unix(systemd-user:session): session opened for user shadow(uid=1000) by shadow(uid=0)
+[  220.507460] shadow-pi systemd-logind[355]: New session c2 of user shadow.
+[  220.531246] shadow-pi systemd[527]: Queued start job for default target default.target.
+[  220.535541] shadow-pi systemd[527]: Created slice app.slice - User Application Slice.
+[  220.535557] shadow-pi systemd[527]: Reached target paths.target - Paths.
+[  220.535582] shadow-pi systemd[527]: Reached target timers.target - Timers.
+[  220.536029] shadow-pi systemd[527]: Starting dbus.socket - D-Bus User Message Bus Socket...
+[  220.536073] shadow-pi systemd[527]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+[  220.536102] shadow-pi systemd[527]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[  220.536129] shadow-pi systemd[527]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+[  220.538087] shadow-pi systemd[527]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+[  220.539208] shadow-pi systemd[527]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+[  220.539253] shadow-pi systemd[527]: Listening on keyboxd.socket - GnuPG public key management service.
+[  220.540161] shadow-pi systemd[527]: Starting ssh-agent.socket - OpenSSH Agent socket...
+[  220.542303] shadow-pi systemd[527]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+[  220.548752] shadow-pi systemd[527]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+[  220.550044] shadow-pi systemd[527]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+[  220.552449] shadow-pi systemd[527]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+[  220.552486] shadow-pi systemd[527]: Reached target sockets.target - Sockets.
+[  220.552510] shadow-pi systemd[527]: Reached target basic.target - Basic System.
+[  220.552900] shadow-pi systemd[1]: Started user@1000.service - User Manager for UID 1000.
+[  220.553012] shadow-pi systemd[527]: Started mpris-proxy.service - Bluetooth mpris proxy.
+[  220.553023] shadow-pi systemd[527]: Reached target default.target - Main User Target.
+[  220.553043] shadow-pi systemd[527]: Startup finished in 42ms.
+[  220.558129] shadow-pi systemd[1]: Started session-c1.scope - Session c1 of User shadow.
+[  220.560349] shadow-pi systemd[527]: Created slice session.slice - User Core Session Slice.
+[  220.560813] shadow-pi systemd[527]: Starting dbus.service - D-Bus User Message Bus...
+[  220.566496] shadow-pi systemd[527]: Started dbus.service - D-Bus User Message Bus.
+[  220.576122] shadow-pi python3[518]: Shadow Explorer 1.0.13 is ready on port 8443
+[  220.583355] shadow-pi sudo[582]:   shadow : PWD=/opt/shadow/releases/13 ; USER=root ; COMMAND=/usr/local/sbin/shadow-ctl bootinfo
+[  220.583484] shadow-pi sudo[582]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+[  220.608872] shadow-pi rpi-resize-swap-file[589]: mkswap: /var/swap: warning: wiping old swap signature.
+[  220.610190] shadow-pi rpi-resize-swap-file[589]: Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[  220.610190] shadow-pi rpi-resize-swap-file[589]: LABEL=origin:rpi-swap, UUID=00000000-0000-0000-0000-000000000000
+[  220.610962] shadow-pi systemd[1]: rpi-resize-swap-file.service: Deactivated successfully.
+[  220.611110] shadow-pi systemd[1]: Finished rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile.
+[  220.612059] shadow-pi systemd[1]: Starting rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device...
+[  220.617636] shadow-pi sudo[582]: pam_unix(sudo:session): session closed for user root
+[  220.618893] shadow-pi losetup[591]: losetup: /var/swap: failed to set up loop device: No such file or directory
+[  220.618893] shadow-pi losetup[591]: losetup: device node /dev/loop1 (7:1) is lost. You may use mknod(1) to recover it.
+[  220.619261] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Main process exited, code=exited, status=1/FAILURE
+[  220.619329] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Failed with result 'exit-code'.
+[  220.619452] shadow-pi systemd[1]: Failed to start rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device.
+[  220.619505] shadow-pi systemd[1]: Dependency failed for systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[  220.619516] shadow-pi systemd[1]: Dependency failed for dev-zram0.swap - rpi-swap managed swap device (zram+file).
+[  220.619524] shadow-pi systemd[1]: dev-zram0.swap: Job dev-zram0.swap/start failed with result 'dependency'.
+[  220.619542] shadow-pi systemd[1]: systemd-zram-setup@zram0.service: Job systemd-zram-setup@zram0.service/start failed with result 'dependency'.
+[  220.836771] shadow-pi avahi-daemon[349]: Server startup complete. Host name is shadow-pi.local. Local service cookie is 3385158404.
+[  223.443011] shadow-pi systemd[1]: Starting rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile...
+[  223.443530] shadow-pi systemd[1]: Started run-u16.service - test -e /run/user/1000/shadow-wayland.
+[  223.455076] shadow-pi systemd[1]: run-u16.service: Main process exited, code=exited, status=1/FAILURE
+[  223.455149] shadow-pi systemd[1]: run-u16.service: Failed with result 'exit-code'.
+[  223.559968] shadow-pi rpi-resize-swap-file[626]: mkswap: /var/swap: warning: wiping old swap signature.
+[  223.561211] shadow-pi rpi-resize-swap-file[626]: Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[  223.561211] shadow-pi rpi-resize-swap-file[626]: LABEL=origin:rpi-swap, UUID=00000000-0000-0000-0000-000000000000
+[  223.562031] shadow-pi systemd[1]: rpi-resize-swap-file.service: Deactivated successfully.
+[  223.562172] shadow-pi systemd[1]: Finished rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile.
+[  223.563183] shadow-pi systemd[1]: Starting rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device...
+[  223.574905] shadow-pi losetup[628]: losetup: /var/swap: failed to set up loop device: No such file or directory
+[  223.575032] shadow-pi losetup[628]: losetup: device node /dev/loop1 (7:1) is lost. You may use mknod(1) to recover it.
+[  223.575154] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Main process exited, code=exited, status=1/FAILURE
+[  223.575226] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Failed with result 'exit-code'.
+[  223.575358] shadow-pi systemd[1]: Failed to start rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device.
+[  223.575416] shadow-pi systemd[1]: Dependency failed for systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[  223.575428] shadow-pi systemd[1]: Dependency failed for dev-zram0.swap - rpi-swap managed swap device (zram+file).
+[  223.575435] shadow-pi systemd[1]: dev-zram0.swap: Job dev-zram0.swap/start failed with result 'dependency'.
+[  223.575452] shadow-pi systemd[1]: systemd-zram-setup@zram0.service: Job systemd-zram-setup@zram0.service/start failed with result 'dependency'.
+[  225.465371] shadow-pi systemd[1]: Starting rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile...
+[  225.465920] shadow-pi systemd[1]: Started run-u17.service - test -e /run/user/1000/shadow-wayland.
+[  225.478217] shadow-pi systemd[1]: run-u17.service: Main process exited, code=exited, status=1/FAILURE
+[  225.478289] shadow-pi systemd[1]: run-u17.service: Failed with result 'exit-code'.
+[  225.582875] shadow-pi rpi-resize-swap-file[664]: mkswap: /var/swap: warning: wiping old swap signature.
+[  225.583914] shadow-pi rpi-resize-swap-file[664]: Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[  225.583914] shadow-pi rpi-resize-swap-file[664]: LABEL=origin:rpi-swap, UUID=00000000-0000-0000-0000-000000000000
+[  225.584770] shadow-pi systemd[1]: rpi-resize-swap-file.service: Deactivated successfully.
+[  225.584914] shadow-pi systemd[1]: Finished rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile.
+[  225.585878] shadow-pi systemd[1]: Starting rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device...
+[  225.599181] shadow-pi losetup[666]: losetup: /var/swap: failed to set up loop device: No such file or directory
+[  225.599181] shadow-pi losetup[666]: losetup: device node /dev/loop1 (7:1) is lost. You may use mknod(1) to recover it.
+[  225.599782] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Main process exited, code=exited, status=1/FAILURE
+[  225.599851] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Failed with result 'exit-code'.
+[  225.599978] shadow-pi systemd[1]: Failed to start rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device.
+[  225.600038] shadow-pi systemd[1]: Dependency failed for systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[  225.600048] shadow-pi systemd[1]: Dependency failed for dev-zram0.swap - rpi-swap managed swap device (zram+file).
+[  225.600055] shadow-pi systemd[1]: dev-zram0.swap: Job dev-zram0.swap/start failed with result 'dependency'.
+[  225.600072] shadow-pi systemd[1]: systemd-zram-setup@zram0.service: Job systemd-zram-setup@zram0.service/start failed with result 'dependency'.
+[  227.487272] shadow-pi systemd[1]: rpi-resize-swap-file.service: Start request repeated too quickly.
+[  227.487282] shadow-pi systemd[1]: rpi-resize-swap-file.service: Failed with result 'start-limit-hit'.
+[  227.487343] shadow-pi systemd[1]: Failed to start rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile.
+[  227.487374] shadow-pi systemd[1]: Dependency failed for rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device.
+[  227.487381] shadow-pi systemd[1]: Dependency failed for systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[  227.487388] shadow-pi systemd[1]: Dependency failed for dev-zram0.swap - rpi-swap managed swap device (zram+file).
+[  227.487394] shadow-pi systemd[1]: dev-zram0.swap: Job dev-zram0.swap/start failed with result 'dependency'.
+[  227.487398] shadow-pi systemd[1]: systemd-zram-setup@zram0.service: Job systemd-zram-setup@zram0.service/start failed with result 'dependency'.
+[  227.487401] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Job rpi-setup-loop@var-swap.service/start failed with result 'dependency'.
+[  227.488155] shadow-pi systemd[1]: Started run-u18.service - test -e /run/user/1000/shadow-wayland.
+[  227.497989] shadow-pi systemd[1]: run-u18.service: Main process exited, code=exited, status=1/FAILURE
+[  227.498070] shadow-pi systemd[1]: run-u18.service: Failed with result 'exit-code'.
+[  228.593066] shadow-pi kiosk[682]: 00:00:00.000 [INFO] [backend/backend.c:342] Loading user-specified backends due to WLR_BACKENDS: headless
+[  228.593066] shadow-pi kiosk[682]: 00:00:00.000 [INFO] [backend/headless/backend.c:60] Creating headless backend
+[  228.593318] shadow-pi kiosk[682]: 00:00:00.000 [INFO] [util/env.c:25] Loading WLR_RENDERER option: pixman
+[  228.593318] shadow-pi kiosk[682]: 00:00:00.000 [INFO] [render/pixman/renderer.c:334] Creating pixman renderer
+[  228.593318] shadow-pi kiosk[682]: 00:00:00.000 [ERROR] [render/wlr_renderer.c:110] drmGetDevices2 failed: No such file or directory
+[  228.593318] shadow-pi kiosk[682]: 00:00:00.000 [INFO] [../cage.c:551] Failed to create wlr_drm_lease_manager_v1
+[  228.593318] shadow-pi kiosk[682]: 00:00:00.000 [ERROR] [xwayland/server.c:473] Cannot find Xwayland binary "/usr/bin/Xwayland"
+[  228.593318] shadow-pi kiosk[682]: 00:00:00.000 [ERROR] [../cage.c:597] Cannot create XWayland server
+[  228.593318] shadow-pi kiosk[682]: 00:00:00.000 [INFO] [backend/headless/backend.c:17] Starting headless backend
+[  228.672529] shadow-pi kiosk[693]: [693:693:1231/100719.043909:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: No such file or directory (2)
+[  228.761345] shadow-pi dbus-daemon[351]: [system] Activating via systemd: service name='org.bluez' unit='dbus-org.bluez.service' requested by ':1.19' (uid=1000 pid=693 comm="/usr/lib/chromium/chromium --show-component-extens" label="unconfined")
+[  228.762460] shadow-pi systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  228.763322] shadow-pi systemd[1]: rpi-resize-swap-file.service: Start request repeated too quickly.
+[  228.763328] shadow-pi systemd[1]: rpi-resize-swap-file.service: Failed with result 'start-limit-hit'.
+[  228.763368] shadow-pi systemd[1]: Failed to start rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile.
+[  228.763399] shadow-pi systemd[1]: Dependency failed for rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device.
+[  228.763404] shadow-pi systemd[1]: Dependency failed for systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[  228.763410] shadow-pi systemd[1]: Dependency failed for dev-zram0.swap - rpi-swap managed swap device (zram+file).
+[  228.763416] shadow-pi systemd[1]: dev-zram0.swap: Job dev-zram0.swap/start failed with result 'dependency'.
+[  228.763427] shadow-pi systemd[1]: systemd-zram-setup@zram0.service: Job systemd-zram-setup@zram0.service/start failed with result 'dependency'.
+[  228.763430] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Job rpi-setup-loop@var-swap.service/start failed with result 'dependency'.
+[  228.771404] shadow-pi kiosk[745]: [745:745:1231/100719.142883:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: No such file or directory (2)
+[  228.888753] shadow-pi dbus-daemon[351]: [system] Activating via systemd: service name='org.freedesktop.PolicyKit1' unit='polkit.service' requested by ':1.4' (uid=0 pid=355 comm="/usr/lib/systemd/systemd-logind" label="unconfined")
+[  228.893989] shadow-pi systemd[1]: Starting polkit.service - Authorization Manager...
+[  228.894093] shadow-pi systemd[1]: rpi-resize-swap-file.service: Start request repeated too quickly.
+[  228.894122] shadow-pi systemd[1]: rpi-resize-swap-file.service: Failed with result 'start-limit-hit'.
+[  228.894195] shadow-pi systemd[1]: Failed to start rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile.
+[  228.894399] shadow-pi systemd[1]: Dependency failed for rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device.
+[  228.894471] shadow-pi systemd[1]: Dependency failed for systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[  228.894539] shadow-pi systemd[1]: Dependency failed for dev-zram0.swap - rpi-swap managed swap device (zram+file).
+[  228.894599] shadow-pi systemd[1]: dev-zram0.swap: Job dev-zram0.swap/start failed with result 'dependency'.
+[  228.894629] shadow-pi systemd[1]: systemd-zram-setup@zram0.service: Job systemd-zram-setup@zram0.service/start failed with result 'dependency'.
+[  228.894650] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Job rpi-setup-loop@var-swap.service/start failed with result 'dependency'.
+[  228.895871] shadow-pi systemd[527]: Started app-org.chromium.Chromium-693.scope.
+[  228.898207] shadow-pi (polkitd)[828]: polkit.service: PrivateNetwork=yes is configured, but the kernel does not support or we lack privileges for network namespace, proceeding without.
+[  228.935460] shadow-pi kiosk[693]: [693:693:1231/100719.307064:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[  228.973607] shadow-pi kiosk[808]: [808:9:1231/100719.331582:ERROR:gpu/ipc/client/command_buffer_proxy_impl.cc:277] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+[  229.056815] shadow-pi polkitd[828]: Started polkitd version 126
+[  229.061596] shadow-pi polkitd[828]: Loading rules from directory /etc/polkit-1/rules.d
+[  229.062504] shadow-pi polkitd[828]: Loading rules from directory /run/polkit-1/rules.d
+[  229.062542] shadow-pi polkitd[828]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+[  229.062557] shadow-pi polkitd[828]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+[  229.062566] shadow-pi polkitd[828]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+[  229.062587] shadow-pi polkitd[828]: Loading rules from directory /usr/share/polkit-1/rules.d
+[  229.064081] shadow-pi polkitd[828]: Finished loading, compiling and executing 3 rules
+[  229.064274] shadow-pi systemd[1]: Started polkit.service - Authorization Manager.
+[  229.065357] shadow-pi dbus-daemon[351]: [system] Successfully activated service 'org.freedesktop.PolicyKit1'
+[  229.068481] shadow-pi polkitd[828]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+[  229.506945] shadow-pi systemd[1]: rpi-resize-swap-file.service: Start request repeated too quickly.
+[  229.506955] shadow-pi systemd[1]: rpi-resize-swap-file.service: Failed with result 'start-limit-hit'.
+[  229.506986] shadow-pi systemd[1]: Failed to start rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile.
+[  229.507026] shadow-pi systemd[1]: Dependency failed for rpi-setup-loop@var-swap.service - rpi-setup-loop - set up file on loop device.
+[  229.507033] shadow-pi systemd[1]: Dependency failed for systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[  229.507039] shadow-pi systemd[1]: Dependency failed for dev-zram0.swap - rpi-swap managed swap device (zram+file).
+[  229.507046] shadow-pi systemd[1]: dev-zram0.swap: Job dev-zram0.swap/start failed with result 'dependency'.
+[  229.507050] shadow-pi systemd[1]: systemd-zram-setup@zram0.service: Job systemd-zram-setup@zram0.service/start failed with result 'dependency'.
+[  229.507053] shadow-pi systemd[1]: rpi-setup-loop@var-swap.service: Job rpi-setup-loop@var-swap.service/start failed with result 'dependency'.
+[  229.507804] shadow-pi systemd[1]: Started run-u21.service - test -e /run/user/1000/shadow-wayland.
+[  229.516979] shadow-pi systemd[1]: run-u21.service: Deactivated successfully.
+[  230.124682] shadow-pi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[  239.717589] shadow-pi systemd[1]: Starting rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile...
+[  239.718125] shadow-pi systemd[1]: Started run-u22.service - systemctl --no-pager --failed.
+[  239.729029] shadow-pi systemd[1]: run-u22.service: Deactivated successfully.
+[  239.736607] shadow-pi systemd[1]: Started run-u23.service - journalctl --no-pager -b -u shadow -u shadow-ui -u shadow-boot.
+[  239.746743] shadow-pi systemd[1]: run-u23.service: Deactivated successfully.
+[  239.753277] shadow-pi systemd[1]: Started run-u24.service - bash -c "journalctl --no-pager -b -o short-monotonic | tail -400; ps aux".
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  1.7  0.0  25244 13792 ?        Ss   10:07   0:00 /usr/lib/systemd/systemd
+root          79  0.0  0.0  22900  8692 ?        Ss   10:07   0:00 /usr/lib/systemd/systemd-journald
+avahi        349  0.0  0.0   5912  3412 ?        Ss   10:07   0:00 avahi-daemon: running [shadow-pi.local]
+root         350  0.0  0.0   6996  2760 ?        Ss   10:07   0:00 /usr/sbin/cron -f
+message+     351  0.2  0.0   8452  4580 ?        Ss   10:07   0:00 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+avahi        354  0.0  0.0   5668  1656 ?        S    10:07   0:00 avahi-daemon: chroot helper
+root         355  0.3  0.0  18924  8364 ?        Ss   10:07   0:00 /usr/lib/systemd/systemd-logind
+root         358  0.2  0.1 342048 19720 ?        Ssl  10:07   0:00 /usr/sbin/NetworkManager --no-daemon
+root         359  0.0  0.0  17512  6624 ?        Ss   10:07   0:00 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev -x/etc/wpa_supplicant/
+root         388  0.4  0.0  18380  7412 ?        Ss   10:07   0:00 /usr/lib/systemd/systemd-hostnamed
+root         504  0.0  0.0 315552  9856 ?        Ssl  10:07   0:00 /usr/libexec/rpi-usb-gadget/ics-watch
+root         508  0.1  0.1  39840 20944 ?        Ss   10:07   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+root         514  0.0  0.0   7336  2500 pts/0    Ss+  10:07   0:00 /sbin/agetty -o -- \u --noreset --noclear --keep-baud 115200,57600,38400,9600 - unknown
+shadow       518  0.6  0.2 1082672 42988 ?       Ssl  10:07   0:00 /usr/bin/python3 -m shadow
+shadow       519  0.0  0.0   7552  4024 ?        Ss   10:07   0:00 /bin/bash /opt/shadow/current/sys/kiosk
+shadow       527  0.1  0.0  23060 12056 ?        Ss   10:07   0:00 /usr/lib/systemd/systemd --user
+shadow       529  0.0  0.0  24040  3912 ?        S    10:07   0:00 (sd-pam)
+shadow       556  0.0  0.0   7156  3204 ?        Ss   10:07   0:00 /usr/bin/mpris-proxy
+shadow       561  0.0  0.0  25216  3980 ?        S    10:07   0:00 (sd-pam)
+shadow       562  0.0  0.0   7956  3916 ?        Ss   10:07   0:00 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+shadow       568  0.0  0.0   7948  2716 ?        S    10:07   0:00 avahi-publish-service ElenaExplorer-7c62f1be _elenaexp._tcp 8443
+shadow       571  0.0  0.0   8152  2864 ?        S    10:07   0:00 avahi-browse -rpk _elenaexp._tcp
+shadow       682  0.0  0.0  30508 15544 ?        S    10:07   0:00 cage -d -s -m last -- /opt/shadow/current/sys/session
+shadow       687  0.0  0.0   6936  3456 ?        S    10:07   0:00 /bin/bash /opt/shadow/current/sys/session
+shadow       693  3.3  1.4 55241432 230768 ?     Sl   10:07   0:00 /usr/lib/chromium/chromium --show-component-extension-options --enable-gpu-rasterization --no-default-browser-check --disable-pings --media-router=0 --disable-dev-shm-usage --enable-remote-extensions --load-extension --use-angle=gles --kiosk --incognito --ozone-platform=wayland --no-first-run --no-default-browser-check --disable-features=Translate,MediaRouter,OptimizationHints --disable-component-update --disable-background-networking --disable-sync --password-store=basic --overscroll-history-navigation=0 --disable-pinch --noerrdialogs --hide-crash-restore-bubble --user-data-dir=/run/user/1000/shadow-browser http://127.0.0.1:8080/
+shadow       709  0.0  0.0 54541768 5836 ?       Sl   10:07   0:00 /usr/lib/chromium/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/shadow/.config/chromium/Crash Reports --annotation=channel=built on Debian GNU/Linux 13 (trixie) --annotation=lsb-release=Debian GNU/Linux 13 (trixie) --annotation=plat=Linux --annotation=prod=Chrome_Linux --annotation=ver=156.0.8078.159 --initial-client-fd=7 --shared-client-connection
+shadow       711  0.0  0.0 54533416 5804 ?       S    10:07   0:00 /usr/lib/chromium/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/shadow/.config/chromium/Crash Reports --annotation=channel=built on Debian GNU/Linux 13 (trixie) --annotation=lsb-release=Debian GNU/Linux 13 (trixie) --annotation=plat=Linux --annotation=prod=Chrome_Linux --annotation=ver=156.0.8078.159 --initial-client-fd=4 --shared-client-connection
+shadow       715  0.0  0.5 54921172 83464 ?      S    10:07   0:00 /usr/lib/chromium/chromium --type=zygote --no-zygote-sandbox --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --change-stack-guard-on-fork=enable
+shadow       716  0.0  0.5 54921304 83876 ?      S    10:07   0:00 /usr/lib/chromium/chromium --type=zygote --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --change-stack-guard-on-fork=enable
+shadow       718  0.0  0.1 54921304 19316 ?      S    10:07   0:00 /usr/lib/chromium/chromium --type=zygote --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --change-stack-guard-on-fork=enable
+shadow       745  0.8  0.9 55298804 153104 ?     Sl   10:07   0:00 /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --enable-gpu-rasterization --ozone-platform=wayland --use-angle=gles --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=4,i,16706474683527213543,54666089700235613,262144 --field-trial-handle=3,i,10193305396574872728,3773043357588098571,262144 --disable-features=MediaRouter,OptimizationHints,Translate --variations-seed-version --pseudonymization-salt-handle=7,i,15421798226962776589,5338400010204294144,4 --trace-process-track-uuid=3190708988185955192
+shadow       747  0.4  0.7 55005304 115192 ?     Sl   10:07   0:00 /usr/lib/chromium/chromium --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --disable-dev-shm-usage --use-angle=gles --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,15212923878259716515,4925969168086667418,524288 --field-trial-handle=3,i,10193305396574872728,3773043357588098571,262144 --disable-features=MediaRouter,OptimizationHints,Translate --variations-seed-version --pseudonymization-salt-handle=7,i,15421798226962776589,5338400010204294144,4 --trace-process-track-uuid=3190708989122997041
+shadow       768  0.0  0.2 55004924 46740 ?      Sl   10:07   0:00 /usr/lib/chromium/chromium --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --disable-dev-shm-usage --use-angle=gles --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,15559608731288839139,5939408784365700207,524288 --field-trial-handle=3,i,10193305396574872728,3773043357588098571,262144 --disable-features=MediaRouter,OptimizationHints,Translate --variations-seed-version --pseudonymization-salt-handle=7,i,15421798226962776589,5338400010204294144,4 --trace-process-track-uuid=3190708990060038890
+shadow       787  2.7  1.0 1518065520 165996 ?   Sl   10:07   0:00 /usr/lib/chromium/chromium --type=renderer --top-chrome-webui --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --change-stack-guard-on-fork=enable --disable-dev-shm-usage --ozone-platform=wayland --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=228854994 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,3758388283205422647,1959852918469729415,1572864 --field-trial-handle=3,i,10193305396574872728,3773043357588098571,262144 --disable-features=MediaRouter,OptimizationHints,Translate --variations-seed-version --pseudonymization-salt-handle=7,i,15421798226962776589,5338400010204294144,4 --trace-process-track-uuid=3190708990997080739
+shadow       808  0.6  0.8 1518049768 134008 ?   Sl   10:07   0:00 /usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --change-stack-guard-on-fork=enable --disable-dev-shm-usage --ozone-platform=wayland --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=228877282 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,8966379664029689392,110760851946159835,1572864 --field-trial-handle=3,i,10193305396574872728,3773043357588098571,262144 --disable-features=MediaRouter,OptimizationHints,Translate --variations-seed-version --pseudonymization-salt-handle=7,i,15421798226962776589,5338400010204294144,4 --trace-process-track-uuid=3190708991934122588
+polkitd      828  0.9  0.0 382624  8992 ?        Ssl  10:07   0:00 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+shadow       831  0.0  0.6 1518040388 110324 ?   Sl   10:07   0:00 /usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --extension-process --change-stack-guard-on-fork=enable --disable-dev-shm-usage --ozone-platform=wayland --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=10 --launch-time-ticks=228909042 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,969549378523137369,4712917379435073367,1572864 --field-trial-handle=3,i,10193305396574872728,3773043357588098571,262144 --disable-features=MediaRouter,OptimizationHints,Translate --variations-seed-version --pseudonymization-salt-handle=7,i,15421798226962776589,5338400010204294144,4 --trace-process-track-uuid=3190708995682289984
+shadow       850  0.0  0.6 1518032260 110264 ?   Sl   10:07   0:00 /usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --extension-process --change-stack-guard-on-fork=enable --disable-dev-shm-usage --ozone-platform=wayland --disable-gpu-compositing --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=11 --launch-time-ticks=228921924 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,10243332939923382372,13590138280676009839,1572864 --field-trial-handle=3,i,10193305396574872728,3773043357588098571,262144 --disable-features=MediaRouter,OptimizationHints,Translate --variations-seed-version --pseudonymization-salt-handle=7,i,15421798226962776589,5338400010204294144,4 --trace-process-track-uuid=3190708996619331833
+shadow       913  0.0  0.5 1518031684 88852 ?    Sl   10:07   0:00 /usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=709 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-data-dir=/run/user/1000/shadow-browser --change-stack-guard-on-fork=enable --disable-dev-shm-usage --ozone-platform=wayland --disable-gpu-compositing --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=13 --launch-time-ticks=230931117 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,8985039810500319041,13776026326187926648,1572864 --field-trial-handle=3,i,10193305396574872728,3773043357588098571,262144 --disable-features=MediaRouter,OptimizationHints,Translate --variations-seed-version --pseudonymization-salt-handle=7,i,15421798226962776589,5338400010204294144,4 --trace-process-track-uuid=3190708998493415531
+shadow       966  0.0  0.0   5308  1860 ?        S    10:07   0:00 sleep 2
+root         976  0.0  0.0   2420  1540 ?        Ss   10:07   0:00 /bin/sh /usr/lib/rpi-swap/bin/rpi-resize-swap-file
+root         987  0.0  0.0   2420  1564 ?        S    10:07   0:00 /bin/sh /usr/lib/rpi-swap/bin/rpi-desired-swap-size
+root         992  0.0  0.0   9116  3820 ?        Rs   10:07   0:00 ps aux

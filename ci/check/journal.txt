@@ -1,0 +1,9 @@
+Dec 31 10:07:10 shadow-pi systemd[1]: Starting shadow-boot.service - Shadow Pi first steps (card size, Wi-Fi from the card)...
+Dec 31 10:07:10 shadow-pi systemd[1]: Finished shadow-boot.service - Shadow Pi first steps (card size, Wi-Fi from the card).
+Dec 31 10:07:10 shadow-pi systemd[1]: Started shadow.service - Shadow Explorer.
+Dec 31 10:07:10 shadow-pi systemd[1]: Started shadow-ui.service - Shadow Explorer screen.
+Dec 31 10:07:10 shadow-pi (kiosk)[519]: pam_unix(login:session): session opened for user shadow(uid=1000) by shadow(uid=0)
+Dec 31 10:07:10 shadow-pi python3[518]: Shadow Explorer 1.0.13 is ready on port 8443
+Dec 31 10:07:10 shadow-pi sudo[582]:   shadow : PWD=/opt/shadow/releases/13 ; USER=root ; COMMAND=/usr/local/sbin/shadow-ctl bootinfo
+Dec 31 10:07:10 shadow-pi sudo[582]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 31 10:07:10 shadow-pi sudo[582]: pam_unix(sudo:session): session closed for user root
