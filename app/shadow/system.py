@@ -68,6 +68,8 @@ def _disk_loop():
                 except Err as e:
                     _failed[x["dev"]] = str(e)
             ctl_clean = [n for n in os.listdir(config.MEDIA) if not os.path.ismount(os.path.join(config.MEDIA, n))]
+            from . import files
+            ctl_clean += [n for n in os.listdir(config.MEDIA) if os.path.ismount(os.path.join(config.MEDIA, n)) and files._gone(os.path.join(config.MEDIA, n))]
             if ctl_clean or changed:
                 ctl("tidy")
             state["drives"] = scan() if changed else l

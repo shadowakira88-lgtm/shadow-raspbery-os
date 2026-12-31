@@ -25,12 +25,26 @@ def ext(name):
     return name.rsplit(".", 1)[-1].lower() if "." in name else ""
 
 
+def _gone(p):
+    """True when the drive mounted at [p] was pulled out: its device node is gone, or the folder cannot be read."""
+    try:
+        with open("/proc/mounts") as f:
+            for line in f:
+                a = line.split()
+                if len(a) > 1 and a[1].replace("\\040", " ") == p and a[0].startswith("/dev/") and not os.path.exists(a[0]):
+                    return True
+        os.listdir(p)
+        return False
+    except OSError:
+        return True
+
+
 def drives():
     out = []
     try:
         for n in sorted(os.listdir(config.MEDIA)):
             p = os.path.join(config.MEDIA, n)
-            if os.path.ismount(p) or os.environ.get("SHADOW_TEST"):
+            if os.environ.get("SHADOW_TEST") or (os.path.ismount(p) and not _gone(p)):
                 out.append(p)
     except OSError:
         pass

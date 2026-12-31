@@ -90,10 +90,18 @@ def tidy():
         p = os.path.join(MEDIA, n)
         if os.path.ismount(p):
             try:
-                os.listdir(p)
-                continue
+                gone = False
+                with open("/proc/mounts") as mf:
+                    for line in mf:
+                        a = line.split()
+                        if len(a) > 1 and a[1].replace("\\040", " ") == p and a[0].startswith("/dev/") and not os.path.exists(a[0]):
+                            gone = True
+                if not gone:
+                    os.listdir(p)
+                    continue
             except OSError:  # the drive was pulled out
-                subprocess.run(["umount", "-l", p], capture_output=True)
+                pass
+            subprocess.run(["umount", "-l", p], capture_output=True)
         try:
             os.rmdir(p)
         except OSError:
