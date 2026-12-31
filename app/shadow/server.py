@@ -297,7 +297,7 @@ class Api(Base):
 
     def a_rc_frame(self):
         self.rc()
-        w = min(1280, max(160, int(self.q.get("w") or 720)))
+        w = min(1920, max(160, int(self.q.get("w") or 720)))
         seq, jpg = screen.frame(w, min(90, max(20, int(self.q.get("q") or 55))), int(self.q.get("since") or -1))
         self.send(200 if jpg else 204, "image/jpeg", jpg or b"", [("X-Seq", str(seq))])
         return False
