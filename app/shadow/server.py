@@ -298,12 +298,16 @@ class Api(Base):
     def a_rc_frame(self):
         self.rc()
         w = min(1920, max(160, int(self.q.get("w") or 720)))
-        seq, jpg = screen.frame(w, min(90, max(20, int(self.q.get("q") or 55))), int(self.q.get("since") or -1))
+        seq, jpg = screen.frame(w, min(90, max(20, int(self.q.get("q") or 55))), int(self.q.get("since") or -1), self.q.get("cur") != "0")
         self.send(200 if jpg else 204, "image/jpeg", jpg or b"", [("X-Seq", str(seq))])
         return False
 
     def a_rc_tap(self): self.rc(); screen.tap(self.num("x"), self.num("y"), float(self.q.get("ms") or 50))
     def a_rc_swipe(self): self.rc(); screen.swipe(self.num("x1"), self.num("y1"), self.num("x2"), self.num("y2"), float(self.q.get("ms") or 300))
+    def a_rc_mouse(self): self.rc(); screen.mouse(self.num("x"), self.num("y"), self.q.get("a") or "move", self.q.get("b") or "l")
+    def a_rc_wheel(self): self.rc(); screen.wheel(int(float(self.q.get("v") or 0)), int(float(self.q.get("h") or 0)))
+    def a_rc_vkey(self): self.rc(); screen.vkey(int(self.num("vk")), self.q.get("a") == "up")
+    def a_rc_cursor(self): self.rc(); screen.set_cursor(self.q.get("on") != "0")
     def a_rc_key(self): self.rc(); screen.key(self.need("k"))
     def a_rc_dpad(self): self.rc(); screen.key(self.need("k"))
     def a_rc_text(self): self.rc(); screen.text(self.need("t"))

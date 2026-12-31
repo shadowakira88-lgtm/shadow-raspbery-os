@@ -149,10 +149,18 @@ _slock = threading.Lock()
 _size = (1920, 1080, 0.0)
 
 
-def _grab(scale):
+_cursor_on = [True]  # a controlling device in touch mode switches the pointer picture off
+
+
+def set_cursor(on):
+    _cursor_on[0] = bool(on)
+
+
+def _grab(scale, cur=True):
     """One picture of the screen as (width, height, rgb bytes)."""
     try:
-        r = subprocess.run(["grim", "-c", "-s", f"{scale:.4f}", "-t", "ppm", "-"], env=env(), capture_output=True, timeout=8)
+        cmd = ["grim"] + (["-c"] if cur and _cursor_on[0] else []) + ["-s", f"{scale:.4f}", "-t", "ppm", "-"]
+        r = subprocess.run(cmd, env=env(), capture_output=True, timeout=8)
         kind, wh, _, data = r.stdout.split(b"\n", 3)
         w, h = map(int, wh.split())
         if kind != b"P6" or len(data) < w * h * 3:
@@ -172,17 +180,18 @@ def size():
     return _size[:2]
 
 
-def frame(w, q, since):
+def frame(w, q, since, cur=True):
     from PIL import Image
+    cur = bool(cur and _cursor_on[0])
     with _slock:
-        if time.time() - _shot["at"] > 0.08 or _shot["key"] != (w, q):
-            pw, ph, rgb = _grab(min(1, w / size()[0]))
+        if time.time() - _shot["at"] > 0.08 or _shot["key"] != (w, q, cur):
+            pw, ph, rgb = _grab(min(1, w / size()[0]), cur)
             h = hashlib.sha1(rgb).digest()
-            if h != _shot["hash"] or _shot["key"] != (w, q):
+            if h != _shot["hash"] or _shot["key"] != (w, q, cur):
                 out = io.BytesIO()
                 Image.frombytes("RGB", (pw, ph), rgb).save(out, "JPEG", quality=q)
                 _shot.update(seq=_shot["seq"] + 1, hash=h, jpg=out.getvalue())
-            _shot.update(at=time.time(), key=(w, q))
+            _shot.update(at=time.time(), key=(w, q, cur))
         return _shot["seq"], None if since == _shot["seq"] else _shot["jpg"]
 
 
@@ -204,16 +213,37 @@ if evdev:
     SHIFT = dict(zip('!@#$%^&*()_+{}|:"~<>?', "1234567890-=[]\\;'`,./"))
 
 
+if evdev:
+    # Windows virtual key numbers (what a PC sends) to Linux key codes
+    VK = {8: e.KEY_BACKSPACE, 9: e.KEY_TAB, 13: e.KEY_ENTER, 16: e.KEY_LEFTSHIFT, 160: e.KEY_LEFTSHIFT, 161: e.KEY_RIGHTSHIFT,
+          17: e.KEY_LEFTCTRL, 162: e.KEY_LEFTCTRL, 163: e.KEY_RIGHTCTRL, 18: e.KEY_LEFTALT, 164: e.KEY_LEFTALT, 165: e.KEY_RIGHTALT,
+          20: e.KEY_CAPSLOCK, 27: e.KEY_ESC, 32: e.KEY_SPACE, 33: e.KEY_PAGEUP, 34: e.KEY_PAGEDOWN, 35: e.KEY_END, 36: e.KEY_HOME,
+          37: e.KEY_LEFT, 38: e.KEY_UP, 39: e.KEY_RIGHT, 40: e.KEY_DOWN, 45: e.KEY_INSERT, 46: e.KEY_DELETE,
+          91: e.KEY_LEFTMETA, 92: e.KEY_RIGHTMETA, 106: e.KEY_KPASTERISK, 107: e.KEY_KPPLUS, 109: e.KEY_KPMINUS, 110: e.KEY_KPDOT,
+          111: e.KEY_KPSLASH, 144: e.KEY_NUMLOCK, 186: e.KEY_SEMICOLON, 187: e.KEY_EQUAL, 188: e.KEY_COMMA, 189: e.KEY_MINUS,
+          190: e.KEY_DOT, 191: e.KEY_SLASH, 192: e.KEY_GRAVE, 219: e.KEY_LEFTBRACE, 220: e.KEY_BACKSLASH, 221: e.KEY_RIGHTBRACE,
+          222: e.KEY_APOSTROPHE}
+    for _i in range(10):
+        VK[48 + _i] = getattr(e, f"KEY_{_i}")
+        VK[96 + _i] = getattr(e, f"KEY_KP{_i}")
+    for _i in range(26):
+        VK[65 + _i] = getattr(e, "KEY_" + chr(65 + _i))
+    for _i in range(12):
+        VK[112 + _i] = getattr(e, f"KEY_F{_i + 1}")
+_vdown = set()
+_wacc = [0.0, 0.0]
+
+
 def _open():
     global _kb, _mouse
     if not evdev:
         raise Err("No input device", 409)
     if not _kb:
         try:
-            keys = sorted(set(PLAIN.values()) | set(ALIAS.values()) | {e.KEY_LEFTSHIFT})
+            keys = sorted(set(PLAIN.values()) | set(ALIAS.values()) | set(VK.values()) | {e.KEY_LEFTSHIFT})
             _kb = evdev.UInput({e.EV_KEY: keys}, name="Shadow virtual keys")
             ax = evdev.AbsInfo(0, 0, 65535, 0, 0, 0)
-            _mouse = evdev.UInput({e.EV_KEY: [e.BTN_LEFT, e.BTN_RIGHT], e.EV_ABS: [(e.ABS_X, ax), (e.ABS_Y, ax)],
+            _mouse = evdev.UInput({e.EV_KEY: [e.BTN_LEFT, e.BTN_RIGHT, e.BTN_MIDDLE], e.EV_ABS: [(e.ABS_X, ax), (e.ABS_Y, ax)],
                                    e.EV_REL: [e.REL_WHEEL, e.REL_HWHEEL]}, name="Shadow virtual pointer")
             time.sleep(0.5)  # the compositor needs a moment to see new devices
         except Exception as x:  # UInputError is not an OSError
@@ -276,6 +306,50 @@ def tap(x, y, ms):
         _to(x, y)
         time.sleep(0.02)
         _btn(e.BTN_RIGHT if ms >= 450 else e.BTN_LEFT)
+
+
+def mouse(x, y, a, b):
+    """A PC controlling this screen: put the pointer at a spot and press or release a button (a = move, down, up; b = l, r, m)."""
+    btn = {"l": e.BTN_LEFT, "r": e.BTN_RIGHT, "m": e.BTN_MIDDLE}.get(b) if evdev else None
+    if a not in ("move", "down", "up") or btn is None:
+        raise Err("Unknown action")
+    with _ilock:
+        _open()
+        _to(x, y)
+        if a != "move":
+            _mouse.write(e.EV_KEY, btn, 1 if a == "down" else 0)
+            _mouse.syn()
+
+
+def wheel(v, h):
+    """Smooth scrolling in wheel units (120 = one notch): v > 0 = up, h > 0 = right."""
+    with _ilock:
+        _open()
+        _wacc[0] += v / 120
+        _wacc[1] += h / 120
+        for axis, i in ((e.REL_WHEEL, 0), (e.REL_HWHEEL, 1)):
+            n = int(_wacc[i])
+            if n:
+                _wacc[i] -= n
+                _mouse.write(e.EV_REL, axis, max(-10, min(10, n)))
+                _mouse.syn()
+
+
+def vkey(vk, up):
+    """One real key press or release from a PC keyboard."""
+    code = VK.get(vk) if evdev else None
+    if code is None:
+        raise Err("Unknown key")
+    with _ilock:
+        _open()
+        if up:
+            _vdown.discard(code)
+            val = 0
+        else:
+            val = 2 if code in _vdown else 1  # a key that is already down repeats
+            _vdown.add(code)
+        _kb.write(e.EV_KEY, code, val)
+        _kb.syn()
 
 
 def click(b):
